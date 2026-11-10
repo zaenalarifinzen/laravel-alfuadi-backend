@@ -1035,8 +1035,8 @@ body.layout-3 {
     .main-content {
         overflow: hidden;
         padding-top: 20px;
-        padding-left: 8px;
-        padding-right: 8px;
+        padding-left: 15px;
+        padding-right: 15px;
         width: 100% !important;
     }
 

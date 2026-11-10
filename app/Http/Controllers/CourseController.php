@@ -35,6 +35,7 @@ class CourseController extends Controller
     {
         $user = auth()->user();
 
+        // add user progess to the enrolled courses
         $enrolledCourses = Course::whereHas('enrollments', function ($query) use ($user) {
             $query->where('user_id', $user->id);
         })
