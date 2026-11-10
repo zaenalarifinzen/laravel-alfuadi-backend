@@ -269,31 +269,6 @@
             color: #fff;
         }
 
-        /* 100% Free / Gratis State */
-        .free-course-alert {
-            display: none;
-            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-            color: #ffffff;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 20px;
-            animation: fadeInScale 0.3s ease-out;
-        }
-
-        .free-course-alert h4 {
-            color: #ffffff;
-            font-weight: 800;
-            margin-bottom: 6px;
-            font-size: 1.25rem;
-        }
-
-        .free-course-alert p {
-            margin-bottom: 0;
-            font-size: 0.88rem;
-            opacity: 0.95;
-        }
-
         @keyframes fadeInScale {
             from {
                 opacity: 0;
@@ -569,18 +544,6 @@
                                 </div>
                             </div>
 
-                            <!-- Banner Saat Diskon 100% / Gratis -->
-                            <div id="freeCourseAlert" class="free-course-alert">
-                                <div class="mb-2">
-                                    <i class="fas fa-gift fa-3x"></i>
-                                </div>
-                                <h4>VOUCHER DISKON 100% AKTIF!</h4>
-                                <p>
-                                    Selamat! Anda mendapatkan akses penuh ke kelas ini secara <strong>100% GRATIS</strong>.
-                                    Anda tidak perlu memilih metode pembayaran atau mentransfer uang.
-                                </p>
-                            </div>
-
                             <!-- Metode Pembayaran -->
                             <div class="checkout-card" id="paymentMethodCard">
                                 <div class="checkout-card-header">
@@ -826,6 +789,7 @@
                             <li>Lakukan transfer ke rekening bank di atas sebesar <strong id="modalStepAmount">Rp
                                     {{ number_format($initialTotal, 0, ',', '.') }}</strong>.</li>
                             <li>Simpan bukti transfer (struk ATM / screenshot m-Banking).</li>
+                            <li>Verifikasi pembayaran akan dilakukan dalam 5-15 menit.</li>
                             <li>Kelas akan langsung terbuka di menu <strong>Kelas Saya</strong> setelah diverifikasi.</li>
                             <li>Hubungi kami jika mengalami kendala.</li>
                         </ol>
@@ -985,7 +949,6 @@
 
                 // Sembunyikan bagian rekening bank & kode unik
                 document.getElementById('paymentMethodCard').style.display = 'none';
-                document.getElementById('freeCourseAlert').style.display = 'block';
                 document.getElementById('rowUniqueCode').style.display = 'none';
 
                 // Update Tampilan Harga & Diskon
@@ -999,8 +962,7 @@
                 // Ubah Teks & Style Tombol Submit
                 const btnSubmit = document.getElementById('btnSubmitCheckout');
                 btnSubmit.className = 'btn-checkout-submit is-free-btn';
-                document.getElementById('btnSubmitIcon').className = 'fas fa-bolt';
-                document.getElementById('btnSubmitText').textContent = 'Daftar Sekarang (100% Gratis)';
+                document.getElementById('btnSubmitText').textContent = 'Lanjutkan';
 
                 // Update Hidden Inputs
                 document.getElementById('inputUniqueCode').value = 0;
@@ -1015,7 +977,6 @@
 
                 // Tampilkan kembali bagian rekening bank
                 document.getElementById('paymentMethodCard').style.display = 'block';
-                document.getElementById('freeCourseAlert').style.display = 'none';
                 document.getElementById('rowUniqueCode').style.display = 'flex';
 
                 if (courseData.discountPercent > 0) {
