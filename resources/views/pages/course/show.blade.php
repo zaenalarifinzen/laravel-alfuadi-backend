@@ -41,34 +41,50 @@
 
                         <div class="card">
                             <div class="card-header">
-                                <h5>
+                                <h4>
                                     Materi ({{ $course->lessons_count ?? $course->lessons->count() }})
-                                </h5>
+                                </h4>
                             </div>
                             <div class="card-body">
-                                @forelse ($course->lessons as $lesson)
-                                    <div
-                                        class="d-flex align-items-center py-2">
-                                        <span class="text-muted mr-4 font-weight-600">
-                                            {{ $loop->iteration }}
-                                        </span>
-                                        <span class="font-weight-600">
-                                            {{ $lesson->title }}
-                                        </span>
-                                    </div>
-                                @empty
-                                    <div class="px-4 py-4 text-center text-muted">
-                                        <span>Belum ada materi untuk kelas ini.</span>
-                                    </div>
-                                @endforelse
+                                @php
+                                    $isEnrolled = auth()->check() && auth()->user()->isEnrolled($course);
+                                @endphp
+                                <ul class="list-group">
+                                    @forelse ($course->lessons as $lesson)
+                                        <li class="list-group-item border-0 p-0">
+                                            @if ($isEnrolled)
+                                                <a href="{{ route('learn', ['course' => $course->slug, 'lesson' => $lesson->id]) }}"
+                                                    class="list-group-item-action d-flex justify-content-between align-items-center p-2 text-decoration-none"
+                                                    aria-label="Buka materi: {{ $lesson->title }}">
+                                                    <span class="mr-4">
+                                                        {{ $loop->iteration }}. {{ $lesson->title }}
+                                                    </span>
+                                                    <i class="fas fa-play text-primary"></i>
+                                                </a>
+                                            @else
+                                                <div class="d-flex justify-content-between align-items-center p-3"
+                                                    aria-disabled="true">
+                                                    <span class="mr-4">
+                                                        {{ $loop->iteration }}. {{ $lesson->title }}
+                                                    </span>
+                                                    <i class="fas fa-lock text-muted"></i>
+                                                </div>
+                                            @endif
+                                        </li>
+                                    @empty
+                                        <li class="list-group-item px-4 py-4 text-center text-muted">
+                                            <span>Belum ada materi untuk kelas ini.</span>
+                                        </li>
+                                    @endforelse
+                                </ul>
                             </div>
                         </div>
 
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="card-title">
+                                <h4 class="card-title">
                                     Review ({{ $course->reviews_count ?? $course->reviews->count() }})
-                                </h5>
+                                </h4>
                             </div>
                             <div class="card-body p-0">
                                 @forelse ($course->reviews as $review)
@@ -118,7 +134,8 @@
                                 </div>
                                 <div class="d-flex flex-column gap-2">
                                     <p class="mb-0"><i class="fas fa-infinity mr-3"></i> Akses selamanya</p>
-                                    <p class="mb-0"><i class="fas fa-circle-check mr-3"></i> Materi lengkap & terstruktur</p>
+                                    <p class="mb-0"><i class="fas fa-circle-check mr-3"></i> Materi lengkap & terstruktur
+                                    </p>
                                     <p class="mb-0"><i class="fa-brands fa-youtube mr-3"></i> Video penjelasan</p>
                                     <p class="mb-0"><i class="fas fa-video mr-3"></i> Sesi Live</p>
                                     <p class="mb-0"><i class="fas fa-medal mr-3"></i> Sertifikat</p>
@@ -127,16 +144,19 @@
                             <div class="card-footer">
                                 <div class="d-flex flex-column mb-4">
                                     @guest
-                                        <a href="{{ route('courses.checkout', $course->slug) }}" class="btn btn-primary btn-lg mb-2">
+                                        <a href="{{ route('courses.checkout', $course->slug) }}"
+                                            class="btn btn-primary btn-lg mb-2">
                                             <i class="fas fa-shopping-cart mr-1"></i> Beli Kelas
                                         </a>
                                     @else
-                                        @if(auth()->user()->isEnrolled($course))
-                                            <a href="{{ route('learn', [$course->slug, $course->lessons->first()] ) }}" class="btn btn-success btn-lg mb-2">
+                                        @if (auth()->user()->isEnrolled($course))
+                                            <a href="{{ route('learn', [$course->slug, $course->lessons->first()]) }}"
+                                                class="btn btn-success btn-lg mb-2">
                                                 <i class="fas fa-play-circle mr-1"></i> Lanjut Belajar
                                             </a>
                                         @else
-                                            <a href="{{ route('courses.checkout', $course->slug) }}" class="btn btn-primary btn-lg mb-2">
+                                            <a href="{{ route('courses.checkout', $course->slug) }}"
+                                                class="btn btn-primary btn-lg mb-2">
                                                 <i class="fas fa-shopping-cart mr-1"></i> Beli Kelas
                                             </a>
                                         @endif

@@ -829,13 +829,9 @@
                 .random() * 9000)
         };
 
-        // Daftar Voucher Valid (Dapat diperluas atau divalidasi server-side)
+        // Valid Voucher
         const validVouchers = {
             'ALFUADI100': {
-                percent: 100,
-                label: 'Diskon 100%'
-            },
-            'GRATIS100': {
                 percent: 100,
                 label: 'Diskon 100%'
             },
@@ -869,7 +865,7 @@
             return bankLogoMap[bankName] || '{{ asset('img/payment/bsi.webp') }}';
         }
 
-        // Pilihan Bank
+        // Bank Selection Handler
         function selectBank(cardElement, bankName, accountNumber, accountHolder) {
             document.querySelectorAll('.bank-option-card').forEach(card => {
                 card.classList.remove('selected');
@@ -890,7 +886,7 @@
             document.getElementById('inputBankAccount').value = accountNumber;
         }
 
-        // Terapkan Voucher & Hitung Diskon
+        // Voucher Apply & Calculate Discount
         function applyVoucher() {
             const input = document.getElementById('voucherCodeInput');
             const code = input.value.trim().toUpperCase();
@@ -943,15 +939,15 @@
             const isCourseFree = courseData.basePrice === 0;
 
             if (isFreeVoucher || isCourseFree) {
-                // Jika diskon 100% atau kursus gratis
+                // Discount 100% or free course
                 total = 0;
                 courseData.isFree = true;
 
-                // Sembunyikan bagian rekening bank & kode unik
+                // Hide bank number and unique code
                 document.getElementById('paymentMethodCard').style.display = 'none';
                 document.getElementById('rowUniqueCode').style.display = 'none';
 
-                // Update Tampilan Harga & Diskon
+                // Update Price Shown & Discount
                 document.getElementById('rowDiscount').style.display = 'flex';
                 document.getElementById('displayDiscountPercentTag').textContent = '100%';
                 document.getElementById('displayDiscountAmount').textContent = '-' + formatRupiah(courseData.basePrice);
@@ -959,7 +955,7 @@
                 document.getElementById('displayTotalAmount').innerHTML =
                     '<span class="text-success font-weight-bold">Rp 0</span>';
 
-                // Ubah Teks & Style Tombol Submit
+                // Change Text & Submit Button Style
                 const btnSubmit = document.getElementById('btnSubmitCheckout');
                 btnSubmit.className = 'btn-checkout-submit is-free-btn';
                 document.getElementById('btnSubmitText').textContent = 'Lanjutkan';
@@ -970,12 +966,12 @@
                 document.getElementById('inputDiscountAmount').value = courseData.basePrice;
                 document.getElementById('inputTotalAmount').value = 0;
             } else {
-                // Berbayar
+                // Paid
                 courseData.isFree = false;
                 const discountedPrice = Math.max(0, courseData.basePrice - courseData.discountAmount);
                 total = discountedPrice + courseData.uniqueCode;
 
-                // Tampilkan kembali bagian rekening bank
+                // Show bank number and unique code
                 document.getElementById('paymentMethodCard').style.display = 'block';
                 document.getElementById('rowUniqueCode').style.display = 'flex';
 
@@ -990,7 +986,7 @@
 
                 document.getElementById('displayTotalAmount').textContent = formatRupiah(total);
 
-                // Tombol Normal
+                // Normal Button
                 const btnSubmit = document.getElementById('btnSubmitCheckout');
                 btnSubmit.className = 'btn-checkout-submit';
                 document.getElementById('btnSubmitIcon').className = 'fas fa-lock';
@@ -1010,7 +1006,7 @@
         function handleSubmitCheckout() {
             const form = document.getElementById('checkoutForm');
 
-            // Validasi input WhatsApp jika belum login atau belum terisi
+            // Validasi WhatsApp input if blank
             const waInput = document.getElementById('inputWhatsapp');
             if (waInput && !waInput.value.trim()) {
                 alert('Silakan masukkan nomor WhatsApp Anda untuk konfirmasi aktivasi kelas.');

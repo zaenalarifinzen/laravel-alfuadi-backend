@@ -61,7 +61,6 @@
         }
 
         body.learning-mode {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--learn-bg) !important;
             color: var(--learn-text-primary) !important;
             margin: 0;
@@ -92,6 +91,19 @@
             align-items: center;
             gap: 1rem;
             min-width: 0;
+        }
+
+        .learn-topbar .nav-link-user img {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+        }
+
+        .learn-topbar .nav-link.nav-link-user {
+            color: var(--learn-text-primary);
+            padding-top: 4px;
+            padding-bottom: 4px;
+            font-weight: 600;
         }
 
         .learn-brand-icon {
@@ -784,7 +796,9 @@
             @auth
                 <div class="dropdown"><a href="#" data-toggle="dropdown"
                         class="nav-link dropdown-toggle nav-link-lg nav-link-user">
-                        <div class="d-sm-none d-lg-inline-block">{{ auth()->user()->name }}</div>
+                        <img alt="Avatar pengguna" src="{{ asset('img/avatar/avatar-3.png') }}"
+                            class="rounded-circle mr-1">
+                        <div class="d-none d-lg-inline-block">{{ auth()->user()->name }}</div>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right">
                         @if (auth()->user()->roles !== 'user')
@@ -880,7 +894,7 @@
                 </div>
 
                 <!-- Main Lesson Title -->
-                <h1 class="learn-content-title">{{ $currentLesson->title }}</h1>
+                <h4 class="learn-content-title text-primary">{{ $currentLesson->title }}</h4>
 
                 <!-- Optional Video Player -->
                 @if ($embedVideoUrl)
