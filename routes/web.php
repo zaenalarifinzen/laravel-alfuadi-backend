@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\LessonController;
-use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\KalimatController;
@@ -24,26 +23,22 @@ use App\Http\Controllers\QuranController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\User\LearningController;
 use App\Http\Controllers\CourseController as UserCourseController;
+use App\Http\Controllers\User\LessonProgressController;
 use App\Http\Controllers\User\QuizController as UserQuizController;
 use App\Http\Controllers\User\ReviewController as UserReviewController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
-Route::get('/', function () {
-    return view('homepage');
-})->name('home');
-Route::get('/courses', [UserCourseController::class, 'index'])->name('courses.index');
-Route::get('/courses/{course:slug}', [UserCourseController::class, 'show'])->name('courses.show');
-Route::get('/enrollments', [UserCourseController::class, 'indexEnrolled'])->name('enrollments');
+Route::get('/', function () { return view('homepage'); })->name('home');
+
 Route::get('quran', [QuranController::class, 'index'])->name('quran.index');
 Route::get('quran/surah', [QuranController::class, 'versesOfSurah'])->name('quran.surah');
-Route::get('metode-alfuadi', function () {
-    return view('pages.metode-alfuadi.introducing');
-})->name('metode-alfuadi');
+Route::get('metode-alfuadi', function () { return view('pages.metode-alfuadi.introducing'); })->name('metode-alfuadi');
+Route::get('/courses', [UserCourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/{course:slug}', [UserCourseController::class, 'show'])->name('courses.show');
 
 Route::resource('surahs', SurahController::class);
 Route::resource('verses', VerseController::class);
-
 
 // Custom API routes
 Route::get('/wordgroups/get/{id?}', [WordGroupController::class, 'getWordGroup'])->name('wordgroups.get');
@@ -176,6 +171,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Course
         Route::get('/courses/{course:slug}/checkout', [UserCourseController::class, 'checkout'])->name('courses.checkout');
         Route::post('/courses/{course:slug}/checkout', [UserCourseController::class, 'processCheckout'])->name('courses.checkout.process');
+
+        // Enrollment
+        Route::get('/enrollments', [UserCourseController::class, 'indexEnrolled'])->name('enrollments');
+
+        // Lesson Progress
+        Route::post('/lessons/{lesson}/progress', [LessonProgressController::class, 'store'])->name('lesson-progress.store');
     });
 
     // User

@@ -960,10 +960,12 @@
                             <p>Tandai selesai untuk menyimpan progresmu di kelas ini.</p>
                         </div>
                         <button type="button" class="learn-complete-btn" id="markCompleteBtn"
-                            data-lesson-id="{{ $currentLesson->id }}">
+                            data-lesson-id="{{ $currentLesson->id }}"
+                            data-progress-url="{{ route('lesson-progress.store', $currentLesson->id) }}">
                             <i class="fa-regular fa-circle-check"></i>
                             <span id="completeBtnText">Tandai Selesai</span>
                         </button>
+                        <p id="progressStatus" class="mb-0 mt-2 text-muted" role="status" aria-live="polite"></p>
                     </div>
                 </div>
 
@@ -977,7 +979,7 @@
                         </a>
                     @else
                         <span class="learn-nav-btn learn-nav-btn-prev disabled">
-                            <i class="fas fa-angle-left"></i>
+                            <i class="fas fa-arrow-left"></i>
                             <span>Sebelumnya</span>
                         </span>
                     @endif
@@ -986,7 +988,7 @@
                         <a href="{{ route('learn', ['course' => $course->slug, 'lesson' => $nextLesson->id]) }}"
                             class="learn-nav-btn learn-nav-btn-next">
                             <span>Selanjutnya</span>
-                            <i class="fas fa-angle-right"></i>
+                            <i class="fas fa-arrow-right"></i>
                         </a>
                     @else
                         <a href="{{ route('courses.show', $course->slug) }}"
@@ -1094,28 +1096,19 @@
                 });
             }
 
-            // Progress & Completed Lessons Tracker in LocalStorage
-            const courseId = "{{ $course->id }}";
-            const storageKey = `alfuadi_course_${courseId}_completed_lessons`;
-            let completedLessons = [];
-
-            try {
-                const saved = localStorage.getItem(storageKey);
-                if (saved) {
-                    completedLessons = JSON.parse(saved);
-                }
-            } catch (e) {
-                completedLessons = [];
-            }
+            // Progress & completed lessons are loaded from the server.
+            const completedLessons = @json($completedLessonIds).map(Number);
 
             const currentLessonId = {{ $currentLesson->id }};
             const totalLessons = {{ $lessons->count() }};
             const markBtn = document.getElementById('markCompleteBtn');
             const completeBtnText = document.getElementById('completeBtnText');
-            const completeInfo = document.getElementById('completeInfo')
+            const completeInfo = document.getElementById('completeInfo');
+            const progressStatus = document.getElementById('progressStatus');
             const completedCountText = document.getElementById('completedCountText');
             const completedPercentText = document.getElementById('completedPercentText');
             const progressFill = document.getElementById('courseProgressFill');
+            let isSavingProgress = false;
 
             function updateProgressUI() {
                 // Update sidebar lesson checkmarks
@@ -1145,31 +1138,63 @@
 
                 // Update Current Button State
                 if (markBtn && completeBtnText) {
-                    if (completedLessons.includes(currentLessonId)) {
+                    const isCompleted = completedLessons.includes(currentLessonId);
+                    markBtn.disabled = isCompleted || isSavingProgress;
+
+                    if (isCompleted) {
                         markBtn.classList.add('is-completed');
                         markBtn.querySelector('i').className = 'fa-solid fa-circle-check';
                         completeBtnText.innerText = 'Selesai';
-                        completeInfo.style.display = 'none';
+                        if (completeInfo) completeInfo.style.display = 'none';
                     } else {
                         markBtn.classList.remove('is-completed');
                         markBtn.querySelector('i').className = 'fa-regular fa-circle-check';
                         completeBtnText.innerText = 'Tandai Selesai';
-                        completeInfo.style.display = 'block';
+                        if (completeInfo) completeInfo.style.display = 'block';
                     }
                 }
             }
 
             // Handle Mark Complete Click
             if (markBtn) {
-                markBtn.addEventListener('click', function() {
-                    const idx = completedLessons.indexOf(currentLessonId);
-                    if (idx > -1) {
-                        completedLessons.splice(idx, 1);
-                    } else {
-                        completedLessons.push(currentLessonId);
+                markBtn.addEventListener('click', async function() {
+                    if (completedLessons.includes(currentLessonId) || isSavingProgress) {
+                        return;
                     }
-                    localStorage.setItem(storageKey, JSON.stringify(completedLessons));
+
+                    isSavingProgress = true;
                     updateProgressUI();
+                    if (progressStatus) progressStatus.textContent = 'Menyimpan progres...';
+
+                    try {
+                        const response = await fetch(markBtn.dataset.progressUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            },
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`Permintaan gagal (${response.status}).`);
+                        }
+
+                        const result = await response.json();
+                        if (result.completed !== true) {
+                            throw new Error('Server tidak mengonfirmasi penyimpanan progres.');
+                        }
+
+                        completedLessons.push(currentLessonId);
+                        if (progressStatus) progressStatus.textContent = 'Progres berhasil disimpan.';
+                    } catch (error) {
+                        console.error('Gagal menyimpan progres materi:', error);
+                        if (progressStatus) {
+                            progressStatus.textContent = 'Gagal menyimpan progres. Silakan coba lagi.';
+                        }
+                    } finally {
+                        isSavingProgress = false;
+                        updateProgressUI();
+                    }
                 });
             }
 

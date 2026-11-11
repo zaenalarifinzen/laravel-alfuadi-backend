@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Lesson;
-use Illuminate\Http\Request;
+use App\Models\LessonProgress;
 
 class LearningController extends Controller
 {
@@ -20,6 +20,12 @@ class LearningController extends Controller
 
         $course->loadMissing('category');
         $lessons = $course->lessons()->with('quizzes')->get();
+        $completedLessonIds = LessonProgress::query()
+            ->where('user_id', $user->id)
+            ->whereIn('lesson_id', $lessons->modelKeys())
+            ->pluck('lesson_id')
+            ->map(fn ($lessonId) => (int) $lessonId)
+            ->all();
         $currentLesson = ($lesson && $lesson->exists) ? $lesson : $lessons->first();
 
         if (!$currentLesson) {
@@ -28,6 +34,6 @@ class LearningController extends Controller
 
         $currentLesson->loadMissing('quizzes');
 
-        return view('pages.course.learn', compact('course', 'lessons', 'currentLesson'));
+        return view('pages.course.learn', compact('course', 'lessons', 'currentLesson', 'completedLessonIds'));
     }
 }
