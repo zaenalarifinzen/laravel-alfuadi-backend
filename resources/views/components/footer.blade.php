@@ -19,24 +19,24 @@
                 <h6>Produk</h6>
                 <ul>
                     <li><a href="{{ route('quran.index') }}">Al-Qur'an</a></li>
-                    <li><a href="#">Modul</a></li>
+                    <li><a href="{{ route('bundling') }}">Bundling</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-2 col-md-6 col-6 mb-4">
                 <h6>Lembaga</h6>
                 <ul>
-                    <li><a href="#">Tentang Kami</a></li>
-                    <li><a href="#">Pelatihan</a></li>
-                    <li><a href="#">Kontak</a></li>
+                    <li><a href="{{ route('about') }}">Tentang Kami</a></li>
+                    <li><a href="{{ route('training') }}">Pelatihan</a></li>
+                    <li><a href="{{ route('contact') }}">Kontak</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-2 col-md-6 col-6 mb-4">
                 <h6>Bantuan</h6>
                 <ul>
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="{{ route('faq') }}">FAQ</a></li>
+                    <li><a href="{{ route('privacy-policy') }}">Kebijakan Privasi</a></li>
                 </ul>
             </div>
 

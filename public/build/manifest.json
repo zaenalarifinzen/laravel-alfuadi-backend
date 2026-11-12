@@ -1,21 +1,21 @@
 {
-  "_components-table-BJPu9yXy.css": {
-    "file": "assets/components-table-BJPu9yXy.css",
-    "src": "_components-table-BJPu9yXy.css"
-  },
-  "_components-table-Ck05Dok1.js": {
-    "file": "assets/components-table-Ck05Dok1.js",
+  "_components-table-2U_h_2xG.js": {
+    "file": "assets/components-table-2U_h_2xG.js",
     "name": "components-table",
     "css": [
       "assets/components-table-BJPu9yXy.css"
     ]
   },
-  "_nahwu-form-autofill-DoNMU_4O.js": {
-    "file": "assets/nahwu-form-autofill-DoNMU_4O.js",
+  "_components-table-BJPu9yXy.css": {
+    "file": "assets/components-table-BJPu9yXy.css",
+    "src": "_components-table-BJPu9yXy.css"
+  },
+  "_nahwu-form-autofill-FoLWOalM.js": {
+    "file": "assets/nahwu-form-autofill-FoLWOalM.js",
     "name": "nahwu-form-autofill"
   },
   "resources/css/app.css": {
-    "file": "assets/app-H88yT-iM.css",
+    "file": "assets/app-DUF5Dha4.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -24,7 +24,7 @@
     ]
   },
   "resources/css/custom.css": {
-    "file": "assets/custom-DeoNDQtv.css",
+    "file": "assets/custom-DdwyskQ3.css",
     "src": "resources/css/custom.css",
     "isEntry": true,
     "name": "custom",
@@ -33,52 +33,52 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-7XpFizlt.js",
+    "file": "assets/app-BHlsjKMF.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/custom.js": {
-    "file": "assets/custom-DwUeLlL4.js",
+    "file": "assets/custom-sqQLhWtR.js",
     "name": "custom",
     "src": "resources/js/custom.js",
     "isEntry": true
   },
   "resources/js/page/admin/exercise/grouping.js": {
-    "file": "assets/grouping-2aBG2ZRq.js",
+    "file": "assets/grouping-CRULXW8O.js",
     "name": "grouping",
     "src": "resources/js/page/admin/exercise/grouping.js",
     "isEntry": true
   },
   "resources/js/page/admin/exercise/irob-init.js": {
-    "file": "assets/irob-init-BKZZAhp1.js",
+    "file": "assets/irob-init-wMmq9kgz.js",
     "name": "irob-init",
     "src": "resources/js/page/admin/exercise/irob-init.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_components-table-Ck05Dok1.js"
+      "_components-table-2U_h_2xG.js"
     ]
   },
   "resources/js/page/auth/auth-form.js": {
-    "file": "assets/auth-form-kDcaAeJY.js",
+    "file": "assets/auth-form-DAp9AEA9.js",
     "name": "auth-form",
     "src": "resources/js/page/auth/auth-form.js",
     "isEntry": true
   },
   "resources/js/page/exercise/exercise.js": {
-    "file": "assets/exercise-QxKRmZY-.js",
+    "file": "assets/exercise-DOLnDl0L.js",
     "name": "exercise",
     "src": "resources/js/page/exercise/exercise.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_nahwu-form-autofill-DoNMU_4O.js",
-      "_components-table-Ck05Dok1.js"
+      "_nahwu-form-autofill-FoLWOalM.js",
+      "_components-table-2U_h_2xG.js"
     ]
   },
   "resources/js/page/exercise/level-index.js": {
-    "file": "assets/level-index-DQE-e_oL.js",
+    "file": "assets/level-index-CKeNwaO3.js",
     "name": "level-index",
     "src": "resources/js/page/exercise/level-index.js",
     "isEntry": true,
@@ -87,42 +87,42 @@
     ]
   },
   "resources/js/page/template-js/features-post-create.js": {
-    "file": "assets/features-post-create-CnYcwfU9.js",
+    "file": "assets/features-post-create-zSXAodEG.js",
     "name": "features-post-create",
     "src": "resources/js/page/template-js/features-post-create.js",
     "isEntry": true
   },
   "resources/js/page/template-js/features-posts.js": {
-    "file": "assets/features-posts-HMaw4gHa.js",
+    "file": "assets/features-posts-lI13Hk-F.js",
     "name": "features-posts",
     "src": "resources/js/page/template-js/features-posts.js",
     "isEntry": true
   },
   "resources/js/page/template-js/modules-toastr.js": {
-    "file": "assets/modules-toastr-WfV6LzrG.js",
+    "file": "assets/modules-toastr-D3YLnOUX.js",
     "name": "modules-toastr",
     "src": "resources/js/page/template-js/modules-toastr.js",
     "isEntry": true
   },
   "resources/js/page/wordgroups/grouping-page.js": {
-    "file": "assets/grouping-page-De2hHU0U.js",
+    "file": "assets/grouping-page-tNnpZHhE.js",
     "name": "grouping-page",
     "src": "resources/js/page/wordgroups/grouping-page.js",
     "isEntry": true
   },
   "resources/js/page/words/create-new.js": {
-    "file": "assets/create-new-CxbKXBjp.js",
+    "file": "assets/create-new-DCYwOno2.js",
     "name": "create-new",
     "src": "resources/js/page/words/create-new.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_components-table-Ck05Dok1.js",
-      "_nahwu-form-autofill-DoNMU_4O.js"
+      "_components-table-2U_h_2xG.js",
+      "_nahwu-form-autofill-FoLWOalM.js"
     ]
   },
   "resources/js/utils/storage-helper.js": {
-    "file": "assets/storage-helper-BEawF5CB.js",
+    "file": "assets/storage-helper-DbYDBPie.js",
     "name": "storage-helper",
     "src": "resources/js/utils/storage-helper.js",
     "isEntry": true

@@ -31,11 +31,20 @@ use Illuminate\Support\Facades\Route;
 // Public routes
 Route::get('/', function () { return view('homepage'); })->name('home');
 
+// Navigation Menu
 Route::get('quran', [QuranController::class, 'index'])->name('quran.index');
 Route::get('quran/surah', [QuranController::class, 'versesOfSurah'])->name('quran.surah');
 Route::get('metode-alfuadi', function () { return view('pages.metode-alfuadi.introducing'); })->name('metode-alfuadi');
-Route::get('/courses', [UserCourseController::class, 'index'])->name('courses.index');
-Route::get('/courses/{course:slug}', [UserCourseController::class, 'show'])->name('courses.show');
+Route::get('courses', [UserCourseController::class, 'index'])->name('courses.index');
+Route::get('courses/{course:slug}', [UserCourseController::class, 'show'])->name('courses.show');
+
+// Footer Menu
+Route::get('bundling', function () { return view('pages.bundling'); })->name('bundling');
+Route::get('about', function () { return view('pages.about'); })->name('about');
+Route::get('training', function () { return view('pages.training'); })->name('training');
+Route::get('contact', function () { return view('pages.contact'); })->name('contact');
+Route::get('faq', function () { return view('pages.faq'); })->name('faq');
+Route::get('privacy-policy', function () { return view('pages.privacy'); })->name('privacy-policy');
 
 Route::resource('surahs', SurahController::class);
 Route::resource('verses', VerseController::class);

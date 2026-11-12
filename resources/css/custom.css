@@ -2045,6 +2045,125 @@ html.dark-mode .card .card-footer {
     border-top: 1px solid #334155 !important;
 }
 
+/* Shared dark surfaces for custom card components across pages */
+:is(html[data-theme="dark"], html.dark-mode) :is(
+    .about-feature-card, .training-service-card, .contact-card, .module-card
+) {
+    background-color: var(--bg-dark-card) !important;
+    border-color: var(--border-dark) !important;
+    color: var(--text-dark-main) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) :is(
+    .about-feature-card, .training-service-card, .contact-card, .module-card
+) :is(h1, h2, h3, h4, h5, h6, li) {
+    color: var(--text-dark-main) !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) :is(
+    .about-feature-card, .training-service-card, .contact-card, .module-card
+) p {
+    color: var(--text-dark-muted) !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .module-card :is(.module-kicker, .module-topics i) {
+    color: #5ee0bd !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .module-card .module-marketplaces {
+    border-color: var(--border-dark) !important;
+}
+
+/* FAQ accordion */
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion {
+    overflow: hidden;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background-color: var(--bg-dark-card);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-header {
+    background-color: var(--bg-dark-card);
+    color: var(--text-dark-main);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-header h4 {
+    color: inherit;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-header:hover {
+    background-color: var(--bg-dark-card-hover);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-header[aria-expanded="true"] {
+    background-color: #176b55;
+    color: #fff;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-body {
+    background-color: var(--bg-dark-card);
+    color: var(--text-dark-muted);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .faq-section #accordion .accordion-body :is(p, strong, b) {
+    color: inherit;
+}
+
+/* Training and partnership page */
+:is(html[data-theme="dark"], html.dark-mode) .training-page {
+    --training-green: #5ee0bd;
+    --training-ink: var(--text-dark-main);
+    --training-muted: var(--text-dark-muted);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-section-heading h2 {
+    color: var(--text-dark-main);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-section-heading p {
+    color: var(--text-dark-muted);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-section-heading .training-eyebrow {
+    color: #5ee0bd;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-service-icon {
+    background-color: #263648;
+    color: #5ee0bd;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-location {
+    border-color: var(--border-dark);
+    color: var(--text-dark-main);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-location i {
+    color: #5ee0bd;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-process-step,
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-cta {
+    border-color: var(--border-dark);
+    background-color: var(--bg-dark-card);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-process-step::before {
+    background-color: #263648;
+    color: #5ee0bd;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-process-step h3,
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-cta h2 {
+    color: var(--text-dark-main);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-process-step p,
+:is(html[data-theme="dark"], html.dark-mode) .training-page .training-cta p {
+    color: var(--text-dark-muted);
+}
+
 /* Section Header */
 html[data-theme="dark"] .section-header,
 html.dark-mode .section-header {
