@@ -51,7 +51,13 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
-        Fortify::loginView(function () {
+        Fortify::loginView(function (Request $request) {
+            $redirect = $this->validatedLocalRedirect($request->query('redirect'));
+
+            if ($redirect && !$request->session()->has('url.intended')) {
+                $request->session()->put('url.intended', $redirect);
+            }
+
             return view('pages.auth.login');
         });
 
@@ -70,5 +76,35 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::verifyEmailView(function () {
             return view('pages.auth.email-verification');
         });
+    }
+
+    private function validatedLocalRedirect(mixed $destination): ?string
+    {
+        if (
+            !is_string($destination)
+            || !str_starts_with($destination, '/')
+            || str_starts_with($destination, '//')
+            || str_contains($destination, '\\')
+            || preg_match('/[\x00-\x20\x7f]/', $destination)
+        ) {
+            return null;
+        }
+
+        $decoded = $destination;
+
+        for ($i = 0; $i < 3; $i++) {
+            $decoded = rawurldecode($decoded);
+
+            if (
+                !str_starts_with($decoded, '/')
+                || str_starts_with($decoded, '//')
+                || str_contains($decoded, '\\')
+                || preg_match('/[\x00-\x20\x7f]/', $decoded)
+            ) {
+                return null;
+            }
+        }
+
+        return $destination;
     }
 }

@@ -18,6 +18,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'roles' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
+
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => route('login', [
+                'redirect' => $request->getRequestUri(),
+            ])
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

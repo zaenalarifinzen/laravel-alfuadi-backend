@@ -39,11 +39,20 @@
                 <div class="course-card">
                     <h3>{{ $course->title }}</h3>
                     <p>{!! nl2br(e(Str::limit($course->description, 150, ' ...', true))) !!}</p>
-                    <ul class="course-features">
-                        @foreach ($course->lessons->take(5) as $lesson)
-                            <li><i class="fas fa-circle-check"></i>{{ $lesson->title }}</li>
-                        @endforeach
-                    </ul>
+                    <div class="course-progress mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small">Progress belajar</span>
+                            <span class="small font-weight-bold">{{ $course->progress_percentage }}%</span>
+                        </div>
+                        <div class="progress" role="progressbar" style="height: 10px;"
+                            aria-label="Progress kursus {{ $course->title }}"
+                            aria-valuenow="{{ $course->progress_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-success" style="width: {{ $course->progress_percentage }}%"></div>
+                        </div>
+                        <small class="text-muted">
+                            {{ $course->completed_lessons_count }} dari {{ $course->lessons_count }} pelajaran selesai
+                        </small>
+                    </div>
                     <a href="{{ route('courses.show', $course->slug) }}" class="btn btn-primary btn-block">Lanjutkan
                         Belajar</a>
                 </div>

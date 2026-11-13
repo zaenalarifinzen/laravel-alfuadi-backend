@@ -24,4 +24,9 @@ class Lesson extends Model
     {
         return $this->hasMany(Quiz::class);
     }
+
+    public function progresses()
+    {
+        return $this->hasMany(LessonProgress::class);
+    }
 }

@@ -35,17 +35,27 @@ class CourseController extends Controller
     {
         $user = auth()->user();
 
-        // add user progess to the enrolled courses
         $enrolledCourses = Course::whereHas('enrollments', function ($query) use ($user) {
             $query->where('user_id', $user->id);
         })
-        ->with(['mentor', 'category'])
-        ->withCount('enrollments', 'reviews')
-        ->withAvg('reviews', 'rating')
-        ->when($request->search, fn($q, $search) => $q->where('title', 'like', "%{$search}%"))
-        ->when($request->category, fn($q, $category) => $q->where('category_id', 'like', "%{$category}%"))
-        ->latest()
-        ->paginate(12);
+            ->withCount(['lessons', 'lessons as completed_lessons_count' => function ($query) use ($user) {
+                $query->whereHas('progresses', function ($progressQuery) use ($user) {
+                    $progressQuery->where('user_id', $user->id);
+                });
+            }])
+            ->with(['mentor', 'category', 'lessons'])
+            ->withCount('enrollments', 'reviews')
+            ->withAvg('reviews', 'rating')
+            ->when($request->search, fn($q, $search) => $q->where('title', 'like', "%{$search}%"))
+            ->when($request->category, fn($q, $category) => $q->where('category_id', 'like', "%{$category}%"))
+            ->latest()
+            ->paginate(12);
+
+        $enrolledCourses->getCollection()->each(function ($course) {
+            $course->progress_percentage = $course->lessons_count > 0
+                ? (int) round(($course->completed_lessons_count / $course->lessons_count) * 100)
+                : 0;
+        });
 
         $categories = Category::all();
         $type_menu = 'enrollment';
@@ -116,7 +126,9 @@ class CourseController extends Controller
         ]);
 
         if (!auth()->check()) {
-            return redirect()->route('login')->with('info', 'Silakan login terlebih dahulu untuk melanjutkan pendaftaran.');
+            return redirect()->route('login', [
+                'redirect' => route('courses.checkout', ['course' => $course->slug], false),
+            ])->with('info', 'Silakan login terlebih dahulu untuk melanjutkan pendaftaran.');
         }
 
         $user = auth()->user();

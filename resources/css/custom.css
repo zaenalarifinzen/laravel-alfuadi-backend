@@ -2067,6 +2067,44 @@ html.dark-mode .card .card-footer {
     color: var(--text-dark-muted) !important;
 }
 
+:is(html[data-theme="dark"], html.dark-mode) .course-card {
+    border-color: var(--border-dark) !important;
+    background-color: var(--bg-dark-card) !important;
+    color: var(--text-dark-main) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card h3 {
+    color: var(--text-dark-main) !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card > p,
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-progress .small,
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-progress .text-muted {
+    color: var(--text-dark-muted) !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-features li {
+    color: #d7e2ee !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-features li i {
+    color: #5ee0bd !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-progress .progress {
+    background-color: #0f172a !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card .course-progress .progress-bar {
+    background-color: #22a889 !important;
+}
+
+:is(html[data-theme="dark"], html.dark-mode) .course-card:hover {
+    border-color: #2f6b64 !important;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+}
+
 :is(html[data-theme="dark"], html.dark-mode) .module-card :is(.module-kicker, .module-topics i) {
     color: #5ee0bd !important;
 }
