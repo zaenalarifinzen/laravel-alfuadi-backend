@@ -1,5 +1,10 @@
 # Change Log
 
+## 1.3.3
+
+-   Pembaharuan tampilan kursus.
+-   Penambahan menu pengelolaan kursus untuk admin
+
 ## 1.3.2
 
 -   Perbaikan cache jawaban untuk mencegah kehilangan data.
