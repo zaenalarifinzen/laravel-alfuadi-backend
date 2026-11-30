@@ -10,7 +10,7 @@
                 <div class="section-header-breadcrumb">
                     <div class="breadcrumb-item active"><a href="{{ route('home') }}">Dashboard</a></div>
                     <div class="breadcrumb-item"><a href="{{ route('dashboard.transactions.index') }}">Transaksi</a></div>
-                    <div class="breadcrumb-item">{{ $transaction->invoice_code }}</div>
+                    <div class="breadcrumb-item">Detail</div>
                 </div>
             </div>
 
@@ -153,22 +153,18 @@
                     <!-- Kolom Kanan: Data Pembeli & Verifikasi Admin -->
                     <div class="col-12 col-md-4">
                         <!-- Rekening Bank Tujuan -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h4>Rekening Tujuan</h4>
-                            </div>
-                            <div class="card-body">
-                                @if ($transaction->payment_method === 'free_voucher' || $transaction->total_amount == 0)
-                                    <div class="alert alert-success py-2 px-3 small mb-0">
-                                        <i class="fas fa-gift mr-1"></i> Bebas Biaya (Voucher 100%)
-                                    </div>
-                                @else
+                        @if ($transaction->payment_method !== 'free_voucher' || $transaction->total_amount != 0)
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Rekening Tujuan</h4>
+                                </div>
+                                <div class="card-body">
                                     <div class="font-weight-bold text-dark">
                                         {{ $transaction->bank_name ?? 'Transfer Bank' }}</div>
                                     <div class="font-weight-600 text-muted">{{ $transaction->bank_account }}</div>
-                                @endif
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <!-- Aksi Verifikasi Admin -->
                         @if ($transaction->isPending())
@@ -243,7 +239,7 @@
                                 <div class="card-body">
                                     <div class="small text-muted mb-1">Disetujui Oleh:</div>
                                     <div class="font-weight-bold">
-                                        {{ $transaction->approver->name ?? 'Sistem Otomatis (Gratis)' }}</div>
+                                        {{ $transaction->approver->name ?? 'Otomatis' }}</div>
                                     <div class="small text-muted mt-2 mb-1">Tanggal Verifikasi:</div>
                                     <div class="font-weight-600">
                                         {{ $transaction->paid_at ? $transaction->paid_at->format('d/m/Y H:i') : '-' }}

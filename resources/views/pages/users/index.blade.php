@@ -58,6 +58,7 @@
                                                 <th>Name</th>
                                                 <th>Email</th>
                                                 <th>Phone</th>
+                                                <th>Created At</th>
                                                 <th>Roles</th>
                                                 <th>Verified</th>
                                                 <th>Action</th>
@@ -77,6 +78,9 @@
                                                     </td>
                                                     <td>
                                                         {{ $user->phone ?? '' }}
+                                                    </td>
+                                                    <td>
+                                                        {{ $user->created_at ?? '' }}
                                                     </td>
                                                     <td>
                                                         {{ $user->roles }}

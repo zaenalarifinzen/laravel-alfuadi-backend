@@ -118,7 +118,7 @@
                             Semua ({{ $transactions->total() }})
                         </a>
                         <a href="{{ route('dashboard.transactions.index', ['status' => 'pending']) }}" class="btn btn-sm {{ $status === 'pending' ? 'btn-warning text-dark font-weight-bold' : 'btn-outline-warning' }}">
-                            Menunggu Verifikasi ({{ $totalPending }})
+                            Menunggu ({{ $totalPending }})
                         </a>
                         <a href="{{ route('dashboard.transactions.index', ['status' => 'paid']) }}" class="btn btn-sm {{ $status === 'paid' ? 'btn-success' : 'btn-outline-success' }}">
                             Lunas ({{ $totalPaid }})
@@ -134,8 +134,8 @@
                             <input type="hidden" name="status" value="{{ $status }}">
                         @endif
                         <div class="input-group">
-                            <input type="text" name="search" class="form-control form-control-sm" placeholder="No. Invoice / Siswa / Kelas..." value="{{ request('search') }}">
-                            <div class="input-group-append">
+                            <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari" value="{{ request('search') }}">
+                            <div class="input-group-btn">
                                 <button class="btn btn-primary btn-sm" type="submit">
                                     <i class="fas fa-search"></i>
                                 </button>
