@@ -48,9 +48,9 @@
         .detail-status {
             border-radius: 20px;
             display: inline-block;
-            font-size: 12px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 7px 12px;
+            padding: 0px 7px;
         }
 
         .detail-status-pending {
@@ -69,23 +69,21 @@
         }
 
         .payment-instructions {
-            background: #f7f8ff;
-            border: 1px solid #e6e9ff;
+            /* background: #f7f8ff; */
+            border: 1px solid #1D948E;
             border-radius: 10px;
             padding: 20px;
         }
 
         .payment-total {
-            color: #34395e;
-            font-size: clamp(22px, 5vw, 30px);
             font-weight: 800;
             overflow-wrap: anywhere;
         }
 
         .copy-value {
             align-items: center;
-            background: #fff;
-            border: 1px solid #e6e9ff;
+            /* background: #fff; */
+            border: 1px solid #1D948E;
             border-radius: 8px;
             display: flex;
             gap: 12px;
@@ -94,7 +92,6 @@
         }
 
         .copy-value-text {
-            color: #34395e;
             font-weight: 700;
             overflow-wrap: anywhere;
         }
@@ -166,10 +163,9 @@
                 <div class="card detail-card">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
                         <div>
-                            <span class="detail-label">Nomor Invoice</span>
-                            <div class="detail-invoice">{{ $transaction->invoice_code }}</div>
+                            <span class="detail-label mb-0">{{ $transaction->invoice_code }}</span>
                         </div>
-                        <div class="mt-2 mt-md-0">
+                        <div class="mt-md-0">
                             @if ($transaction->isPending())
                                 <span class="detail-status detail-status-pending">
                                     <i class="fas fa-clock mr-1"></i> Menunggu Pembayaran
@@ -188,20 +184,9 @@
 
                     <div class="card-body">
                         <div class="row align-items-center">
-                            <div class="col-12 col-md-auto mb-3 mb-md-0">
-                                @if ($transaction->course && $transaction->course->thumbnail)
-                                    <img src="{{ asset('storage/' . $transaction->course->thumbnail) }}"
-                                        alt="{{ $transaction->course->title }}" class="course-thumbnail">
-                                @else
-                                    <div class="course-placeholder">
-                                        <i class="fas fa-book-open fa-2x"></i>
-                                    </div>
-                                @endif
-                            </div>
                             <div class="col">
-                                <span class="detail-label">Kursus</span>
-                                <div class="detail-value">
-                                    {{ $transaction->course->title ?? 'Kursus tidak tersedia' }}
+                                <div class="text-dark">
+                                    <h6>{{ $transaction->course->title ?? 'Kursus tidak tersedia' }}</h6>
                                 </div>
                                 <span class="text-muted small">
                                     Dibuat {{ $transaction->created_at->format('d M Y, H:i') }}
@@ -214,7 +199,7 @@
                 @if ($transaction->isPending() && $transaction->total_amount > 0)
                     <div class="card detail-card">
                         <div class="card-header">
-                            <h4 class="mb-0"><i class="fas fa-building-columns text-primary mr-2"></i>Instruksi Pembayaran</h4>
+                            <h4 class="mb-0">Instruksi Pembayaran</h4>
                         </div>
                         <div class="card-body">
                             <div class="payment-instructions">
@@ -225,7 +210,7 @@
                                     </div>
                                     <button type="button" class="btn btn-outline-primary btn-sm mt-2 mt-md-0"
                                         data-copy-value="{{ number_format($transaction->total_amount, 0, '', '') }}">
-                                        <i class="far fa-copy mr-1"></i> Salin Nominal
+                                        <i class="far fa-copy mr-1"></i> Salin
                                     </button>
                                 </div>
                                 <div class="copy-feedback" role="status" aria-live="polite"></div>
@@ -234,7 +219,7 @@
                             <div class="row mt-4">
                                 <div class="col-12 col-md-6 mb-3">
                                     <span class="detail-label">Bank Tujuan</span>
-                                    <div class="detail-value">{{ $transaction->bank_name ?? 'Transfer Bank' }}</div>
+                                    <h5>{{ $transaction->bank_name ?? 'Transfer Bank' }}</h5>
                                 </div>
                                 <div class="col-12 col-md-6 mb-3">
                                     <span class="detail-label">Nomor Rekening</span>
@@ -288,13 +273,13 @@
                         <h4 class="mb-0">Rincian Pembayaran</h4>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex justify-content-between price-row">
-                            <span class="text-muted">Harga kursus</span>
-                            <span class="detail-value">Rp {{ number_format($transaction->base_price, 0, ',', '.') }}</span>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Harga kursus</span>
+                            <span>Rp {{ number_format($transaction->base_price, 0, ',', '.') }}</span>
                         </div>
                         @if ($transaction->discount_amount > 0)
-                            <div class="d-flex justify-content-between price-row">
-                                <span class="text-muted">
+                            <div class="d-flex justify-content-between">
+                                <span">
                                     Potongan voucher
                                     @if ($transaction->voucher_code)
                                         ({{ $transaction->voucher_code }})
@@ -306,9 +291,9 @@
                             </div>
                         @endif
                         @if ($transaction->unique_code > 0)
-                            <div class="d-flex justify-content-between price-row">
-                                <span class="text-muted">Kode unik transfer</span>
-                                <span class="detail-value">+Rp {{ number_format($transaction->unique_code, 0, ',', '.') }}</span>
+                            <div class="d-flex justify-content-between">
+                                <span>Kode unik transfer</span>
+                                <span">+Rp {{ number_format($transaction->unique_code, 0, ',', '.') }}</span>
                             </div>
                         @endif
                         <div class="d-flex justify-content-between align-items-center pt-3">
@@ -321,13 +306,13 @@
                 </div>
 
                 <div class="d-flex justify-content-between flex-wrap mb-4">
-                    <a href="{{ route('transactions.index') }}" class="btn btn-light mb-2">
+                    <a href="{{ route('transactions.index') }}" class="btn btn-md btn-light mb-2">
                         <i class="fas fa-arrow-left mr-1"></i> Kembali
                     </a>
-                    @if ($transaction->isPending() && $transaction->course)
+                    @if ($transaction->isPaid() && $transaction->course)
                         <a href="{{ route('courses.show', $transaction->course->slug) }}"
                             class="btn btn-outline-primary mb-2">
-                            Lihat Kursus
+                            Buka kelas
                         </a>
                     @endif
                 </div>
