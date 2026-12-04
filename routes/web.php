@@ -26,6 +26,7 @@ use App\Http\Controllers\CourseController as UserCourseController;
 use App\Http\Controllers\User\LessonProgressController;
 use App\Http\Controllers\User\QuizController as UserQuizController;
 use App\Http\Controllers\User\ReviewController as UserReviewController;
+use App\Http\Controllers\User\TransactionController as UserTransactionController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -193,6 +194,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('pages.users.profile', ['type_menu' => 'profile']);
     })->name('profile');
     Route::put('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
+
+    // Transaction
+    Route::get('/transactions', [UserTransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/{transaction}', [UserTransactionController::class, 'show'])->name('transactions.show');
 
     // Learning
     Route::get('/courses/{course:slug}/{lesson?}', [LearningController::class, 'show'])->name('learn');
