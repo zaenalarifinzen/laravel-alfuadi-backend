@@ -141,7 +141,7 @@
                                 <option value="">Pilih Surah</option>
                                 @foreach ($surahs as $surah)
                                     <option value="{{ $surah->id }}" data-verse-count="{{ $surah->verse_count }}">
-                                        {{ $surah->name }}
+                                        {{ $surah->id }}. {{ $surah->name }}
                                     </option>
                                 @endforeach
                             </select>

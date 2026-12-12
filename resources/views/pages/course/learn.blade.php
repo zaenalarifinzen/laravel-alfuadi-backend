@@ -5,7 +5,7 @@
     @include('components.theme-script')
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
     <title>{{ $currentLesson->title }} &verbar; {{ $course->title }} &verbar; Al-Fuadi</title>
 
     <!-- General CSS Files -->
@@ -395,7 +395,7 @@
         }
 
         .learn-prose p {
-            margin-bottom: 1.5rem;
+            margin-bottom: 0 !important;
         }
 
         .learn-prose h2 {

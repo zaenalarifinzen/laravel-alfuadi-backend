@@ -247,34 +247,6 @@
                                                     <button type="button" class="btn btn-sm btn-danger btn-action-icon" title="Batalkan Pesanan" data-toggle="modal" data-target="#rejectModal{{ $item->id }}">
                                                         <i class="fas fa-times"></i>
                                                     </button>
-
-                                                    <!-- Modal Tolak -->
-                                                    <div class="modal fade" id="rejectModal{{ $item->id }}" tabindex="-1" role="dialog" aria-hidden="true">
-                                                        <div class="modal-dialog modal-dialog-centered" role="document">
-                                                            <div class="modal-content">
-                                                                <form action="{{ route('dashboard.transactions.reject', $item->id) }}" method="POST">
-                                                                    @csrf
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title text-danger">Batalkan Transaksi</h5>
-                                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                                                            <span aria-hidden="true">&times;</span>
-                                                                        </button>
-                                                                    </div>
-                                                                    <div class="modal-body text-left">
-                                                                        <p>Yakin ingin membatalkan transaksi <strong>{{ $item->invoice_code }}</strong> a.n. <strong>{{ $item->buyer_name }}</strong>?</p>
-                                                                        <div class="form-group mb-0">
-                                                                            <label>Alasan Pembatalan (Opsional):</label>
-                                                                            <textarea name="notes" class="form-control" rows="2" placeholder="Contoh: Bukti transfer palsu / tidak ada transfer masuk"></textarea>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                                                                        <button type="submit" class="btn btn-danger">Batalkan Transaksi</button>
-                                                                    </div>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
                                                 @endif
                                             </div>
                                         </td>
@@ -298,6 +270,37 @@
                     </div>
                 @endif
             </div>
+
+            @foreach ($transactions as $item)
+                @if ($item->isPending())
+                    <div class="modal fade" id="rejectModal{{ $item->id }}" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <form action="{{ route('dashboard.transactions.reject', $item->id) }}" method="POST">
+                                    @csrf
+                                    <div class="modal-header">
+                                        <h5 class="modal-title text-danger">Batalkan Transaksi</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body text-left">
+                                        <p>Yakin ingin membatalkan transaksi <strong>{{ $item->invoice_code }}</strong> a.n. <strong>{{ $item->buyer_name }}</strong>?</p>
+                                        <div class="form-group mb-0">
+                                            <label>Alasan Pembatalan (Opsional):</label>
+                                            <textarea name="notes" class="form-control" rows="2" placeholder="Contoh: Bukti transfer palsu / tidak ada transfer masuk"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                                        <button type="submit" class="btn btn-danger">Batalkan Transaksi</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endforeach
         </div>
     </section>
 </div>
