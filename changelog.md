@@ -1,5 +1,10 @@
 # Change Log
 
+## 1.3.4
+
+-   Perbaikan margin bawah halaman materi kursus
+-   Tampilan nomor pada pilihan surat di halaman grouping
+
 ## 1.3.3
 
 -   Pembaharuan tampilan kursus.
