@@ -243,7 +243,7 @@
                             </ol>
                         </div>
                     </div>
-                @elseif ($transaction->isPaid())
+                {{-- @elseif ($transaction->isPaid())
                     <div class="alert alert-success">
                         <i class="fas fa-check-circle mr-1"></i>
                         Pembayaran telah dikonfirmasi
@@ -265,7 +265,7 @@
                         @if ($transaction->notes)
                             <div class="mt-1"><strong>Catatan:</strong> {{ $transaction->notes }}</div>
                         @endif
-                    </div>
+                    </div> --}}
                 @endif
 
                 <div class="card detail-card">
