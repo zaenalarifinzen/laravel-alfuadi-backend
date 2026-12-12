@@ -5,11 +5,13 @@ use App\Http\Controllers\Api\SurahController;
 use App\Http\Controllers\Api\ExerciseSubmissionController;
 use App\Http\Controllers\Api\QuestionController;
 use App\Http\Controllers\Api\QuestionLevelController;
+use App\Http\Controllers\MidtransNotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // PUBLIC
 Route::post('login', [\App\Http\Controllers\Api\AuthController::class, 'login']);
+Route::post('midtrans/notification', MidtransNotificationController::class);
 
 // api surah
 Route::apiResource('surahs', SurahController::class)->only(['index']);

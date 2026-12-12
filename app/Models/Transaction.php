@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Transaction extends Model
 {
@@ -20,6 +21,7 @@ class Transaction extends Model
         'unique_code',
         'total_amount',
         'payment_method',
+        'snap_token',
         'bank_name',
         'bank_account',
         'buyer_name',
@@ -74,18 +76,26 @@ class Transaction extends Model
      */
     public function markAsPaid($adminId = null): void
     {
-        $this->update([
-            'status' => 'paid',
-            'paid_at' => now(),
-            'approved_by' => $adminId,
-        ]);
+        DB::transaction(function () use ($adminId) {
+            $transaction = self::query()->lockForUpdate()->findOrFail($this->id);
 
-        Enrollment::firstOrCreate([
-            'user_id' => $this->user_id,
-            'course_id' => $this->course_id,
-        ], [
-            'enrolled_at' => now(),
-        ]);
+            if (!$transaction->isPaid()) {
+                $transaction->update([
+                    'status' => 'paid',
+                    'paid_at' => now(),
+                    'approved_by' => $adminId,
+                ]);
+            }
+
+            Enrollment::firstOrCreate([
+                'user_id' => $transaction->user_id,
+                'course_id' => $transaction->course_id,
+            ], [
+                'enrolled_at' => now(),
+            ]);
+
+            $this->refresh();
+        });
     }
 
     /**
@@ -93,9 +103,17 @@ class Transaction extends Model
      */
     public function markAsCancelled(?string $notes = null): void
     {
-        $this->update([
-            'status' => 'cancelled',
-            'notes' => $notes ?? $this->notes,
-        ]);
+        DB::transaction(function () use ($notes) {
+            $transaction = self::query()->lockForUpdate()->findOrFail($this->id);
+
+            if ($transaction->isPending()) {
+                $transaction->update([
+                    'status' => 'cancelled',
+                    'notes' => $notes ?? $transaction->notes,
+                ]);
+            }
+
+            $this->refresh();
+        });
     }
 }

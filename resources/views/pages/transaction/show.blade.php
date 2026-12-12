@@ -202,45 +202,65 @@
                             <h4 class="mb-0">Instruksi Pembayaran</h4>
                         </div>
                         <div class="card-body">
-                            <div class="payment-instructions">
-                                <span class="detail-label">Transfer tepat sesuai nominal berikut</span>
-                                <div class="d-flex align-items-center justify-content-between flex-wrap">
-                                    <div class="payment-total">
-                                        Rp {{ number_format($transaction->total_amount, 0, ',', '.') }}
-                                    </div>
-                                    <button type="button" class="btn btn-outline-primary btn-sm mt-2 mt-md-0"
-                                        data-copy-value="{{ number_format($transaction->total_amount, 0, '', '') }}">
-                                        <i class="far fa-copy mr-1"></i> Salin
-                                    </button>
+                            @if ($transaction->payment_method === 'midtrans_snap')
+                                <div class="payment-instructions">
+                                    <span class="detail-label">Pembayaran melalui Midtrans Snap</span>
+                                    <p class="mb-3">
+                                        Total pembayaran:
+                                        <strong>Rp {{ number_format($transaction->total_amount, 0, ',', '.') }}</strong>.
+                                        Gunakan tombol berikut untuk memilih metode pembayaran.
+                                    </p>
+                                    @if ($transaction->snap_token && config('services.midtrans.client_key'))
+                                        <button type="button" class="btn btn-primary" id="payWithMidtrans">
+                                            <i class="fas fa-lock mr-1"></i> Lanjutkan Pembayaran
+                                        </button>
+                                    @else
+                                        <div class="text-danger">
+                                            Sesi pembayaran belum tersedia. Silakan hubungi administrator.
+                                        </div>
+                                    @endif
                                 </div>
-                                <div class="copy-feedback" role="status" aria-live="polite"></div>
-                            </div>
-
-                            <div class="row mt-4">
-                                <div class="col-12 col-md-6 mb-3">
-                                    <span class="detail-label">Bank Tujuan</span>
-                                    <h5>{{ $transaction->bank_name ?? 'Transfer Bank' }}</h5>
-                                </div>
-                                <div class="col-12 col-md-6 mb-3">
-                                    <span class="detail-label">Nomor Rekening</span>
-                                    <div class="copy-value">
-                                        <span class="copy-value-text">{{ $transaction->bank_account ?? '-' }}</span>
-                                        @if ($transaction->bank_account)
-                                            <button type="button" class="btn btn-sm btn-outline-primary"
-                                                data-copy-value="{{ $transaction->bank_account }}">
-                                                <i class="far fa-copy mr-1"></i> Salin
-                                            </button>
-                                        @endif
+                            @else
+                                <div class="payment-instructions">
+                                    <span class="detail-label">Transfer tepat sesuai nominal berikut</span>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                        <div class="payment-total">
+                                            Rp {{ number_format($transaction->total_amount, 0, ',', '.') }}
+                                        </div>
+                                        <button type="button" class="btn btn-outline-primary btn-sm mt-2 mt-md-0"
+                                            data-copy-value="{{ number_format($transaction->total_amount, 0, '', '') }}">
+                                            <i class="far fa-copy mr-1"></i> Salin
+                                        </button>
                                     </div>
                                     <div class="copy-feedback" role="status" aria-live="polite"></div>
                                 </div>
-                            </div>
 
-                            <ol class="mb-0 pl-3 text-muted">
-                                <li>Transfer sesuai nominal yang tertera ke rekening tujuan.</li>
-                                <li>Simpan bukti transfer sampai pembayaran diverifikasi.</li>
-                                <li>Setelah pembayaran dikonfirmasi, status transaksi akan berubah menjadi lunas.</li>
-                            </ol>
+                                <div class="row mt-4">
+                                    <div class="col-12 col-md-6 mb-3">
+                                        <span class="detail-label">Bank Tujuan</span>
+                                        <h5>{{ $transaction->bank_name ?? 'Transfer Bank' }}</h5>
+                                    </div>
+                                    <div class="col-12 col-md-6 mb-3">
+                                        <span class="detail-label">Nomor Rekening</span>
+                                        <div class="copy-value">
+                                            <span class="copy-value-text">{{ $transaction->bank_account ?? '-' }}</span>
+                                            @if ($transaction->bank_account)
+                                                <button type="button" class="btn btn-sm btn-outline-primary"
+                                                    data-copy-value="{{ $transaction->bank_account }}">
+                                                    <i class="far fa-copy mr-1"></i> Salin
+                                                </button>
+                                            @endif
+                                        </div>
+                                        <div class="copy-feedback" role="status" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <ol class="mb-0 pl-3 text-muted">
+                                    <li>Transfer sesuai nominal yang tertera ke rekening tujuan.</li>
+                                    <li>Simpan bukti transfer sampai pembayaran diverifikasi.</li>
+                                    <li>Setelah pembayaran dikonfirmasi, status transaksi akan berubah menjadi lunas.</li>
+                                </ol>
+                            @endif
                         </div>
                     </div>
                 {{-- @elseif ($transaction->isPaid())
@@ -322,6 +342,27 @@
 @endsection
 
 @push('scripts')
+    @if (
+        $transaction->payment_method === 'midtrans_snap' &&
+            $transaction->snap_token &&
+            config('services.midtrans.client_key'))
+        <script src="{{ config('services.midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}"
+            data-client-key="{{ config('services.midtrans.client_key') }}"></script>
+        <script>
+            document.getElementById('payWithMidtrans').addEventListener('click', () => {
+                if (!window.snap) {
+                    alert('Layanan pembayaran belum berhasil dimuat. Silakan muat ulang halaman.');
+                    return;
+                }
+
+                window.snap.pay(@json($transaction->snap_token), {
+                    onSuccess: () => window.location.reload(),
+                    onPending: () => window.location.reload(),
+                    onError: () => alert('Pembayaran gagal diproses. Silakan coba lagi.'),
+                });
+            });
+        </script>
+    @endif
     <script>
         document.querySelectorAll('[data-copy-value]').forEach((button) => {
             button.addEventListener('click', async () => {
