@@ -3,15 +3,15 @@
     "file": "assets/components-table-BJPu9yXy.css",
     "src": "_components-table-BJPu9yXy.css"
   },
-  "_components-table-z_Q58H3z.js": {
-    "file": "assets/components-table-z_Q58H3z.js",
+  "_components-table-CvMHGyKx.js": {
+    "file": "assets/components-table-CvMHGyKx.js",
     "name": "components-table",
     "css": [
       "assets/components-table-BJPu9yXy.css"
     ]
   },
-  "_nahwu-form-autofill-Dc-0qO_F.js": {
-    "file": "assets/nahwu-form-autofill-Dc-0qO_F.js",
+  "_nahwu-form-autofill-DUlSF6Mt.js": {
+    "file": "assets/nahwu-form-autofill-DUlSF6Mt.js",
     "name": "nahwu-form-autofill"
   },
   "resources/css/app.css": {
@@ -33,52 +33,52 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DuRR0BKy.js",
+    "file": "assets/app-CLJrSekz.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/custom.js": {
-    "file": "assets/custom-Dm_RJcg9.js",
+    "file": "assets/custom-BdeB9C5h.js",
     "name": "custom",
     "src": "resources/js/custom.js",
     "isEntry": true
   },
   "resources/js/page/admin/exercise/grouping.js": {
-    "file": "assets/grouping-DutLwaU0.js",
+    "file": "assets/grouping-B_xdDqak.js",
     "name": "grouping",
     "src": "resources/js/page/admin/exercise/grouping.js",
     "isEntry": true
   },
   "resources/js/page/admin/exercise/irob-init.js": {
-    "file": "assets/irob-init-0XxyTeLY.js",
+    "file": "assets/irob-init-Bm4P3iGi.js",
     "name": "irob-init",
     "src": "resources/js/page/admin/exercise/irob-init.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_components-table-z_Q58H3z.js"
+      "_components-table-CvMHGyKx.js"
     ]
   },
   "resources/js/page/auth/auth-form.js": {
-    "file": "assets/auth-form-CuPuRG8z.js",
+    "file": "assets/auth-form-BKbz4sbU.js",
     "name": "auth-form",
     "src": "resources/js/page/auth/auth-form.js",
     "isEntry": true
   },
   "resources/js/page/exercise/exercise.js": {
-    "file": "assets/exercise-BhHRP5wX.js",
+    "file": "assets/exercise-CkBhlJ1h.js",
     "name": "exercise",
     "src": "resources/js/page/exercise/exercise.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_nahwu-form-autofill-Dc-0qO_F.js",
-      "_components-table-z_Q58H3z.js"
+      "_nahwu-form-autofill-DUlSF6Mt.js",
+      "_components-table-CvMHGyKx.js"
     ]
   },
   "resources/js/page/exercise/level-index.js": {
-    "file": "assets/level-index-CsOCWKBZ.js",
+    "file": "assets/level-index-CNmC4W0T.js",
     "name": "level-index",
     "src": "resources/js/page/exercise/level-index.js",
     "isEntry": true,
@@ -87,42 +87,42 @@
     ]
   },
   "resources/js/page/template-js/features-post-create.js": {
-    "file": "assets/features-post-create-p6xcD77N.js",
+    "file": "assets/features-post-create-BCV79UJ-.js",
     "name": "features-post-create",
     "src": "resources/js/page/template-js/features-post-create.js",
     "isEntry": true
   },
   "resources/js/page/template-js/features-posts.js": {
-    "file": "assets/features-posts-DuHg6lF8.js",
+    "file": "assets/features-posts-CnfM1x7T.js",
     "name": "features-posts",
     "src": "resources/js/page/template-js/features-posts.js",
     "isEntry": true
   },
   "resources/js/page/template-js/modules-toastr.js": {
-    "file": "assets/modules-toastr-BY445rgg.js",
+    "file": "assets/modules-toastr-eugUwWbT.js",
     "name": "modules-toastr",
     "src": "resources/js/page/template-js/modules-toastr.js",
     "isEntry": true
   },
   "resources/js/page/wordgroups/grouping-page.js": {
-    "file": "assets/grouping-page-vapc7bQV.js",
+    "file": "assets/grouping-page-D3ld4XAx.js",
     "name": "grouping-page",
     "src": "resources/js/page/wordgroups/grouping-page.js",
     "isEntry": true
   },
   "resources/js/page/words/create-new.js": {
-    "file": "assets/create-new-IQduuUhG.js",
+    "file": "assets/create-new-BQTots7a.js",
     "name": "create-new",
     "src": "resources/js/page/words/create-new.js",
     "isEntry": true,
     "imports": [
       "resources/js/utils/storage-helper.js",
-      "_components-table-z_Q58H3z.js",
-      "_nahwu-form-autofill-Dc-0qO_F.js"
+      "_components-table-CvMHGyKx.js",
+      "_nahwu-form-autofill-DUlSF6Mt.js"
     ]
   },
   "resources/js/utils/storage-helper.js": {
-    "file": "assets/storage-helper-B35lbGQX.js",
+    "file": "assets/storage-helper-DiUgvjUU.js",
     "name": "storage-helper",
     "src": "resources/js/utils/storage-helper.js",
     "isEntry": true

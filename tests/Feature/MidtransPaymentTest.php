@@ -133,6 +133,7 @@ class MidtransPaymentTest extends TestCase
     private function createPendingTransaction(): Transaction
     {
         config(['services.midtrans.server_key' => 'test-server-key']);
+        config(['services.midtrans.signature_secret' => 'test-signature-secret']);
 
         $user = User::factory()->user()->create();
         $course = $this->createCourse($user);
@@ -176,7 +177,7 @@ class MidtransPaymentTest extends TestCase
         ];
         $payload['signature_key'] = hash(
             'sha512',
-            $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . 'test-server-key'
+            $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . 'test-signature-secret'
         );
 
         return $payload;

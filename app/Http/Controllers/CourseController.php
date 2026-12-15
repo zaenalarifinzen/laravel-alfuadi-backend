@@ -183,6 +183,7 @@ class CourseController extends Controller
 
         $serverKey = config('services.midtrans.server_key');
         $clientKey = config('services.midtrans.client_key');
+        $isProduction = (bool) config('services.midtrans.is_production');
 
         if (!$serverKey || !$clientKey) {
             Log::error('Midtrans checkout requested without configured API keys.', [
@@ -214,7 +215,7 @@ class CourseController extends Controller
 
         MidtransConfig::$serverKey = $serverKey;
         MidtransConfig::$clientKey = $clientKey;
-        MidtransConfig::$isProduction = (bool) config('services.midtrans.is_production');
+        MidtransConfig::$isProduction = $isProduction;
         MidtransConfig::$isSanitized = true;
         MidtransConfig::$is3ds = true;
 

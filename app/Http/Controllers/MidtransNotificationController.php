@@ -21,17 +21,17 @@ class MidtransNotificationController extends Controller
             'fraud_status' => 'nullable|string',
         ]);
 
-        $serverKey = config('services.midtrans.server_key');
+        $signatureSecret = config('services.midtrans.signature_secret');
 
-        if (!$serverKey) {
-            Log::error('Midtrans notification received without a configured server key.');
+        if (!$signatureSecret) {
+            Log::error('Midtrans notification received without a configured signature secret.');
 
             return response()->json(['message' => 'Payment gateway is not configured.'], 503);
         }
 
         $expectedSignature = hash(
             'sha512',
-            $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . $serverKey
+            $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . $signatureSecret
         );
 
         if (!hash_equals($expectedSignature, $payload['signature_key'])) {
