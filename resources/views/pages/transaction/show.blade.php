@@ -131,6 +131,7 @@
         }
 
         @media (max-width: 575.98px) {
+
             .detail-card .card-header,
             .detail-card .card-body {
                 padding: 16px;
@@ -211,9 +212,11 @@
                                         Gunakan tombol berikut untuk memilih metode pembayaran.
                                     </p>
                                     @if ($transaction->snap_token && config('services.midtrans.client_key'))
-                                        <button type="button" class="btn btn-primary" id="payWithMidtrans">
-                                            <i class="fas fa-lock mr-1"></i> Lanjutkan Pembayaran
-                                        </button>
+                                        <div class="text-center">
+                                            <button type="button" class="btn btn-primary btn-lg" id="payWithMidtrans">
+                                                Bayar Sekarang
+                                            </button>
+                                        </div>
                                     @else
                                         <div class="text-danger">
                                             Sesi pembayaran belum tersedia. Silakan hubungi administrator.
@@ -263,7 +266,7 @@
                             @endif
                         </div>
                     </div>
-                {{-- @elseif ($transaction->isPaid())
+                    {{-- @elseif ($transaction->isPaid())
                     <div class="alert alert-success">
                         <i class="fas fa-check-circle mr-1"></i>
                         Pembayaran telah dikonfirmasi
@@ -304,10 +307,10 @@
                                     @if ($transaction->voucher_code)
                                         ({{ $transaction->voucher_code }})
                                     @endif
-                                </span>
-                                <span class="text-success font-weight-bold">
-                                    -Rp {{ number_format($transaction->discount_amount, 0, ',', '.') }}
-                                </span>
+                                    </span>
+                                    <span class="text-success font-weight-bold">
+                                        -Rp {{ number_format($transaction->discount_amount, 0, ',', '.') }}
+                                    </span>
                             </div>
                         @endif
                         @if ($transaction->unique_code > 0)
@@ -346,7 +349,8 @@
         $transaction->payment_method === 'midtrans_snap' &&
             $transaction->snap_token &&
             config('services.midtrans.client_key'))
-        <script src="{{ config('services.midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}"
+        <script
+            src="{{ config('services.midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}"
             data-client-key="{{ config('services.midtrans.client_key') }}"></script>
         <script>
             document.getElementById('payWithMidtrans').addEventListener('click', () => {
@@ -367,7 +371,8 @@
         document.querySelectorAll('[data-copy-value]').forEach((button) => {
             button.addEventListener('click', async () => {
                 const value = button.dataset.copyValue;
-                const feedback = button.closest('.payment-instructions, .col-12')?.querySelector('.copy-feedback') ||
+                const feedback = button.closest('.payment-instructions, .col-12')?.querySelector(
+                        '.copy-feedback') ||
                     button.parentElement.nextElementSibling;
 
                 try {

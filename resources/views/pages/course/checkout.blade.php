@@ -528,7 +528,7 @@
                                         </div>
                                         <div class="col-12 form-group mb-0">
                                             <label class="font-weight-600">Nomor WhatsApp / HP Aktif</label>
-                                            <input type="tel" class="form-control" name="whatsapp" id="inputWhatsapp"
+                                            <input type="number" maxlength="13" class="form-control" name="whatsapp" id="inputWhatsapp"
                                                 value="{{ auth()->user()->phone ?? old('whatsapp', '') }}"
                                                 placeholder="Contoh: 081234567890" required>
                                         </div>
@@ -630,7 +630,7 @@
                                             onclick="handleSubmitCheckout()">
                                             <i class="fas fa-lock" id="btnSubmitIcon"></i>
                                             <span id="btnSubmitText">
-                                                {{ $coursePrice == 0 ? 'Daftar Sekarang' : 'Bayar Sekarang' }}
+                                                {{ $coursePrice == 0 ? 'Daftar Sekarang' : 'Lanjutkan' }}
                                             </span>
                                         </button>
                                     </div>
@@ -774,23 +774,20 @@
         function handleSubmitCheckout() {
             const form = document.getElementById('checkoutForm');
 
-            // Validasi WhatsApp input if blank
             const waInput = document.getElementById('inputWhatsapp');
             if (waInput && !waInput.value.trim()) {
-                alert('Silakan masukkan nomor WhatsApp Anda untuk konfirmasi aktivasi kelas.');
+                alert('Silakan masukkan nomor WhatsApp Anda.');
                 waInput.focus();
                 return;
             }
 
             recalculateTotal();
 
-            // Tampilkan status loading di tombol
             const btnSubmit = document.getElementById('btnSubmitCheckout');
             btnSubmit.disabled = true;
             btnSubmit.innerHTML =
                 '<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span> Memproses pesanan...';
 
-            // Submit form ke server (tersimpan ke database transactions)
             form.submit();
         }
 
