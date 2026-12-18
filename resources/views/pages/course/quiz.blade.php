@@ -91,7 +91,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            color: var(--quiz-text-muted);
+            color: var(--quiz-text-main);
             font-size: 0.85rem;
             font-weight: 600;
             text-decoration: none;
@@ -103,7 +103,7 @@
         }
 
         .quiz-brand-badge:hover {
-            color: #ffffff;
+            color: var(--quiz-text-muted);
             background: rgba(255, 255, 255, 0.12);
             text-decoration: none;
         }
@@ -119,7 +119,7 @@
         .quiz-close-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
+            color: var(--quiz-text-main);
             width: 38px;
             height: 38px;
             border-radius: 50%;
@@ -145,9 +145,9 @@
 
         /* Main Center Container */
         .quiz-main-wrapper {
-            flex: 1;
+            /* flex: 1;
             display: flex;
-            flex-direction: column;
+            flex-direction: column; */
             align-items: center;
             justify-content: center;
             padding: 5rem 1.25rem 3rem;
@@ -211,7 +211,7 @@
         .quiz-question-text {
             font-size: 1.15rem;
             font-weight: 600;
-            color: #ffffff;
+            /* color: #ffffff; */
             line-height: 1.6;
             margin: 0;
         }
@@ -300,7 +300,7 @@
         }
 
         .quiz-option-text {
-            font-family: 'Fira Code', 'Plus Jakarta Sans', monospace;
+            /* font-family: 'Fira Code', 'Plus Jakarta Sans', monospace; */
             font-size: 0.975rem;
             color: var(--quiz-option-text);
             line-height: 1.4;
@@ -373,15 +373,11 @@
 
         .quiz-feedback-box.correct {
             display: block;
-            background: var(--quiz-green-light);
-            border: 1px solid var(--quiz-green);
             color: #34d399;
         }
 
         .quiz-feedback-box.wrong {
             display: block;
-            background: var(--quiz-red-light);
-            border: 1px solid var(--quiz-red);
             color: #f87171;
         }
 
@@ -392,9 +388,9 @@
         }
 
         .quiz-retry-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: var(--quiz-card-bg);
+            color: var(--quiz-green);
+            border: 1px solid var(--quiz-green);
             border-radius: 6px;
             padding: 0.7rem 1.5rem;
             font-size: 0.95rem;
@@ -404,14 +400,15 @@
         }
 
         .quiz-retry-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
+            /* background: var(--quiz-green-light); */
+            /* color: var(--quiz-text-main); */
+            transform: translateY(-1px);
         }
 
         /* Results / Finish Screen */
         .quiz-results-card {
             display: none;
-            background: #323f52;
+            background: var(--quiz-card-bg);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
             padding: 2.5rem 2rem;
@@ -439,7 +436,6 @@
         .quiz-results-title {
             font-size: 1.75rem;
             font-weight: 800;
-            color: #ffffff;
             margin-bottom: 0.5rem;
         }
 
@@ -466,7 +462,6 @@
         }
 
         .quiz-summary-item {
-            background: rgba(255, 255, 255, 0.05);
             border-radius: 8px;
             padding: 0.75rem 1rem;
             display: flex;
@@ -477,11 +472,11 @@
         }
 
         .quiz-summary-item.is-correct {
-            border-left: 4px solid var(--quiz-green);
+            background: rgba(4, 170, 109, 0.22);
         }
 
         .quiz-summary-item.is-wrong {
-            border-left: 4px solid var(--quiz-red);
+            background: var(--quiz-red-light);
         }
 
         @keyframes fadeIn {
@@ -566,19 +561,19 @@
 
                 <!-- Submit / Next Button -->
                 <button type="button" class="quiz-submit-btn" id="btn-submit-answer" disabled>
-                    <span id="submit-btn-text">Submit Answer</span>
+                    <span id="submit-btn-text">Periksa Jawaban</span>
                     <i class="fas fa-chevron-right ml-1" id="submit-btn-icon"></i>
                 </button>
 
                 <!-- Secondary Actions (e.g. Try Again) -->
-                <div class="quiz-secondary-btns" id="secondary-btns" style="display: none;">
+                {{-- <div class="quiz-secondary-btns" id="secondary-btns" style="display: none;">
                     <button type="button" class="quiz-retry-btn" id="btn-retry">
                         <i class="fas fa-redo-alt mr-1"></i> Coba Lagi
                     </button>
                     <button type="button" class="quiz-retry-btn" id="btn-skip">
                         Lewati Soal <i class="fas fa-forward ml-1"></i>
                     </button>
-                </div>
+                </div> --}}
             </div>
         </div>
 
@@ -587,8 +582,8 @@
             <div class="quiz-score-badge">
                 <i class="fas fa-trophy"></i>
             </div>
-            <h2 class="quiz-results-title">Latihan Selesai!</h2>
-            <div class="quiz-results-score" id="final-score-display">0 / 0</div>
+            <h2 class="quiz-results-title">Skor Anda :</h2>
+            <div class="quiz-results-score" id="final-score-display"></div>
             <p class="quiz-results-desc" id="final-feedback-text">
                 KAnda telah menyelesaikan seluruh quiz untuk materi ini.
             </p>
@@ -598,11 +593,11 @@
             </div>
 
             <div class="d-flex align-items-center justify-content-center gap-3">
-                <button type="button" class="quiz-retry-btn px-4 py-2" id="btn-restart-quiz">
-                    <i class="fas fa-redo-alt mr-2"></i> Ulangi Quiz
+                <button type="button" class="quiz-retry-btn" id="btn-restart-quiz">
+                    <i class="fas fa-redo-alt mr-2"></i> Ulangi
                 </button>
                 <button type="button" class="quiz-submit-btn ml-2" onclick="closeQuizTab()">
-                    <i class="fas fa-check-circle mr-2"></i> Tutup Quiz
+                    <i class="fas fa-check-circle mr-2"></i> Tutup
                 </button>
             </div>
         </div>
@@ -708,13 +703,13 @@
             $optionsList.empty();
 
             options.forEach(opt => {
-                const isOptArabic = hasArabic(opt.text);
-                const arabicClass = isOptArabic ? 'is-arabic' : '';
+                // const isOptArabic = hasArabic(opt.text);
+                // const arabicClass = isOptArabic ? 'is-arabic' : '';
 
                 const optHtml = `
                     <div class="quiz-option-card" data-key="${opt.key}" tabindex="0" role="button" aria-pressed="false">
                         <span class="quiz-option-dot"></span>
-                        <span class="quiz-option-text ${arabicClass}">
+                        <span class="quiz-option-text ">
                             <span class="font-weight-bold mr-1">${opt.label}.</span> ${escapeHtml(opt.text)}
                         </span>
                         <span class="quiz-option-key ml-auto">${opt.label}</span>
@@ -727,7 +722,7 @@
             $("#feedback-box").removeClass("correct wrong").hide().text("");
             $("#secondary-btns").hide();
             $("#btn-submit-answer").prop("disabled", true);
-            $("#submit-btn-text").text("Submit Answer");
+            $("#submit-btn-text").text("Periksa Jawaban");
             $("#submit-btn-icon").attr("class", "fas fa-chevron-right ml-1");
         }
 
@@ -785,16 +780,6 @@
                     .addClass("correct")
                     .html('<i class="fas fa-check-circle mr-2"></i> Jawaban Benar!')
                     .fadeIn();
-
-                // Button becomes Next Exercise
-                $("#btn-submit-answer").prop("disabled", false);
-                if (currentIndex < totalQuestions - 1) {
-                    $("#submit-btn-text").text("Selanjutnya");
-                    $("#submit-btn-icon").attr("class", "fas fa-arrow-right ml-1");
-                } else {
-                    $("#submit-btn-text").text("Lihat Hasil");
-                    $("#submit-btn-icon").attr("class", "fas fa-trophy ml-1");
-                }
             } else {
                 // Incorrect styling
                 $selectedCard.addClass("wrong");
@@ -804,27 +789,37 @@
                 $("#feedback-box")
                     .addClass("wrong")
                     .html(
-                        `<i class="fas fa-times-circle mr-2"></i> Jawaban kurang tepat. Kunci jawaban: <strong>${currentQuiz.correct_answer.toUpperCase()}</strong>`
+                        `<i class="fas fa-times-circle mr-2"></i> Jawaban salah.`
                     )
                     .fadeIn();
 
                 // Show retry or skip
-                $("#btn-submit-answer").hide();
+                // $("#btn-submit-answer").hide();
                 $("#secondary-btns").fadeIn();
+            }
+
+            // Button becomes Next Exercise
+            $("#btn-submit-answer").prop("disabled", false);
+            if (currentIndex < totalQuestions - 1) {
+                $("#submit-btn-text").text("Selanjutnya");
+                $("#submit-btn-icon").attr("class", "fas fa-arrow-right ml-1");
+            } else {
+                $("#submit-btn-text").text("Lihat Hasil");
+                $("#submit-btn-icon").attr("class", "fas fa-trophy ml-1");
             }
         }
 
         // Retry current question
-        $("#btn-retry").on("click", function() {
-            isSubmitted = false;
-            $(".quiz-option-card").removeClass("locked correct wrong selected");
-            $(`#segment-${currentIndex}`).removeClass("incorrect").addClass("active");
-            $("#feedback-box").removeClass("wrong").hide();
-            $("#secondary-btns").hide();
-            $("#btn-submit-answer").show().prop("disabled", true);
-            $("#submit-btn-text").text("Submit Answer");
-            selectedOption = null;
-        });
+        // $("#btn-retry").on("click", function() {
+        //     isSubmitted = false;
+        //     $(".quiz-option-card").removeClass("locked correct wrong selected");
+        //     $(`#segment-${currentIndex}`).removeClass("incorrect").addClass("active");
+        //     $("#feedback-box").removeClass("wrong").hide();
+        //     $("#secondary-btns").hide();
+        //     $("#btn-submit-answer").show().prop("disabled", true);
+        //     $("#submit-btn-text").text("Submit Answer");
+        //     selectedOption = null;
+        // });
 
         // Skip to next question
         $("#btn-skip").on("click", function() {
@@ -856,7 +851,7 @@
                 const itemHtml = `
                     <div class="quiz-summary-item ${statusClass}">
                         <div class="text-left">
-                            <span class="text-muted mr-2 font-weight-bold">#${idx + 1}</span>
+                            <span class="text-muted mr-2 font-weight-bold">${idx + 1}</span>
                             <span>${escapeHtml(q.question.substring(0, 70))}${q.question.length > 70 ? '...' : ''}</span>
                         </div>
                         <div>${statusBadge}</div>
@@ -865,9 +860,10 @@
                 $summaryList.append(itemHtml);
             });
 
-            $("#final-score-display").text(`${score} / ${totalQuestions}`);
-
             const percentage = Math.round((score / totalQuestions) * 100);
+
+            $("#final-score-display").text(`${percentage}`);
+
             let feedback = "Bagus sekali!";
             if (percentage === 100) {
                 feedback = "Sempurna! Anda memahami materi ini dengan sangat baik.";
@@ -965,13 +961,13 @@
             }
 
             // Enter key triggers Submit or Next
-            if (e.key === "Enter") {
-                if ($("#btn-submit-answer").is(":visible") && !$("#btn-submit-answer").prop("disabled")) {
-                    $("#btn-submit-answer").trigger("click");
-                } else if ($("#btn-retry").is(":visible")) {
-                    $("#btn-retry").trigger("click");
-                }
-            }
+            // if (e.key === "Enter") {
+            //     if ($("#btn-submit-answer").is(":visible") && !$("#btn-submit-answer").prop("disabled")) {
+            //         $("#btn-submit-answer").trigger("click");
+            //     } else if ($("#btn-retry").is(":visible")) {
+            //         $("#btn-retry").trigger("click");
+            //     }
+            // }
         });
 
         // Initialize First Question on Load

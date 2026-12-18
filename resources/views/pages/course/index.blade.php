@@ -81,7 +81,6 @@
         </section>
 
         <div class="row">
-            <!-- Kelas 1 -->
             @foreach ($courses as $course)
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="course-card">
@@ -98,50 +97,52 @@
             @endforeach
         </div>
 
-        <div class="row">
-            <!-- Kelas 1 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="course-card">
-                    <h3>Kelas Al-Qur'an</h3>
-                    <p>Dirancang untuk santri & umum yang ingin membaca Al-Qur'an dengan baik dan benar.</p>
-                    <ul class="course-features">
-                        <li><i class="fas fa-circle-check"></i> Pengenalan Bacaan Tajwid</li>
-                        <li><i class="fas fa-circle-check"></i> Teknik Membaca yang Benar</li>
-                        <li><i class="fas fa-circle-check"></i> Latihan Kuis Pilihan Ganda</li>
-                    </ul>
-                    <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+        @unless ($courses)
+            <div class="row">
+                <!-- Kelas 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <h3>Kelas Al-Qur'an</h3>
+                        <p>Dirancang untuk santri & umum yang ingin membaca Al-Qur'an dengan baik dan benar.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-circle-check"></i> Pengenalan Bacaan Tajwid</li>
+                            <li><i class="fas fa-circle-check"></i> Teknik Membaca yang Benar</li>
+                            <li><i class="fas fa-circle-check"></i> Latihan Kuis Pilihan Ganda</li>
+                        </ul>
+                        <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Kelas 2 (Popular) -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="course-card is-popular">
-                    <span class="course-badge">Paling Populer</span>
-                    <h3>Kelas Nahwu</h3>
-                    <p>Mempelajari kaidah tata bahasa Arab untuk menganalisis struktur kalimat dan kata.</p>
-                    <ul class="course-features">
-                        <li><i class="fas fa-circle-check"></i> Kaidah I'rob</li>
-                        <li><i class="fas fa-circle-check"></i> Latihan Analisa Kalimat</li>
-                        <li><i class="fas fa-circle-check"></i> Peta Konsep Nahwu</li>
-                    </ul>
-                    <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+                <!-- Kelas 2 (Popular) -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card is-popular">
+                        <span class="course-badge">Paling Populer</span>
+                        <h3>Kelas Nahwu</h3>
+                        <p>Mempelajari kaidah tata bahasa Arab untuk menganalisis struktur kalimat dan kata.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-circle-check"></i> Kaidah I'rob</li>
+                            <li><i class="fas fa-circle-check"></i> Latihan Analisa Kalimat</li>
+                            <li><i class="fas fa-circle-check"></i> Peta Konsep Nahwu</li>
+                        </ul>
+                        <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Kelas 3 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="course-card">
-                    <h3>Kelas Shorof</h3>
-                    <p>Program intensif belajar ilmu Shorof untuk baca kitab gundul.</p>
-                    <ul class="course-features">
-                        <li><i class="fas fa-circle-check"></i> Bentuk Kata</li>
-                        <li><i class="fas fa-circle-check"></i> Ujian & Bank Soal Komprehensif</li>
-                        <li><i class="fas fa-circle-check"></i> Sertifikat Capaian Pembelajaran</li>
-                    </ul>
-                    <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+                <!-- Kelas 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <h3>Kelas Shorof</h3>
+                        <p>Program intensif belajar ilmu Shorof untuk baca kitab gundul.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-circle-check"></i> Bentuk Kata</li>
+                            <li><i class="fas fa-circle-check"></i> Ujian & Bank Soal Komprehensif</li>
+                            <li><i class="fas fa-circle-check"></i> Sertifikat Capaian Pembelajaran</li>
+                        </ul>
+                        <a href="{{ route('dashboard') }}"class="btn btn-outline-primary btn-block disabled">Segera Hadir</a>
+                    </div>
                 </div>
             </div>
-        </div>
+        @endunless
 
         {{-- <section id="kelas-kursus" class="py-5">
             <div class="text-center homepage-section-header">

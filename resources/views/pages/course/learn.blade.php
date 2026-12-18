@@ -447,7 +447,6 @@
             max-width: 100%;
             height: auto;
             border-radius: 12px;
-            margin: 1.5rem 0;
         }
 
         .learn-prose table {

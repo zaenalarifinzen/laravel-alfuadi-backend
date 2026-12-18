@@ -204,25 +204,32 @@
                         </div>
                         <div class="card-body">
                             @if ($transaction->payment_method === 'midtrans_snap')
-                                <div class="payment-instructions">
-                                    <span class="detail-label">Pembayaran melalui Midtrans Snap</span>
-                                    <p class="mb-3">
-                                        Total pembayaran:
-                                        <strong>Rp {{ number_format($transaction->total_amount, 0, ',', '.') }}</strong>.
-                                        Gunakan tombol berikut untuk memilih metode pembayaran.
-                                    </p>
-                                    @if ($transaction->snap_token && config('services.midtrans.client_key'))
-                                        <div class="text-center">
-                                            <button type="button" class="btn btn-primary btn-lg" id="payWithMidtrans">
-                                                Bayar Sekarang
-                                            </button>
-                                        </div>
-                                    @else
-                                        <div class="text-danger">
-                                            Sesi pembayaran belum tersedia. Silakan hubungi administrator.
-                                        </div>
-                                    @endif
+                                <p class="mb-3">
+                                    Total pembayaran:
+                                </p>
+                                <div class="text-center h4 mb-3">
+                                    <strong>Rp{{ number_format($transaction->total_amount, 0, ',', '.') }}</strong>.
                                 </div>
+                                @if ($transaction->snap_token && config('services.midtrans.client_key'))
+                                    <div class="text-center mx-auto mb-4">
+                                        <button type="button" class="btn btn-primary btn-lg w-100" id="payWithMidtrans">
+                                            Bayar Sekarang
+                                        </button>
+                                    </div>
+
+                                    <p class="font-weight-bold text-dark mb-1">Cara Pembayaran :</p>
+                                    <ol class="mb-0 pl-3">
+                                        <li>Klik tombol <span><strong>Bayar Sekarang</strong></span>.</li>
+                                        <li>Pilih metode pembayaran yang sesuai dengan preferensi Anda.</li>
+                                        <li>Selesaikan pembayaran sebelum batas waktu yang telah ditentukan.</li>
+                                        <li>Setelah pembayaran terverifikasi, status transaksi akan diperbarui menjadi
+                                            <strong>Lunas</strong> dan Anda dapat langsung mengakses kursus.</li>
+                                    </ol>
+                                @else
+                                    <div class="text-danger">
+                                        Sesi pembayaran belum tersedia. Silakan hubungi administrator.
+                                    </div>
+                                @endif
                             @else
                                 <div class="payment-instructions">
                                     <span class="detail-label">Transfer tepat sesuai nominal berikut</span>
@@ -266,29 +273,6 @@
                             @endif
                         </div>
                     </div>
-                    {{-- @elseif ($transaction->isPaid())
-                    <div class="alert alert-success">
-                        <i class="fas fa-check-circle mr-1"></i>
-                        Pembayaran telah dikonfirmasi
-                        @if ($transaction->paid_at)
-                            pada {{ $transaction->paid_at->format('d M Y, H:i') }}.
-                        @else
-                            dan transaksi ini telah lunas.
-                        @endif
-                        @if ($transaction->course)
-                            <a href="{{ route('learn', $transaction->course->slug) }}" class="alert-link">
-                                Buka kelas
-                            </a>
-                        @endif
-                    </div>
-                @elseif ($transaction->isCancelled())
-                    <div class="alert alert-danger">
-                        <i class="fas fa-times-circle mr-1"></i>
-                        Transaksi ini telah dibatalkan.
-                        @if ($transaction->notes)
-                            <div class="mt-1"><strong>Catatan:</strong> {{ $transaction->notes }}</div>
-                        @endif
-                    </div> --}}
                 @endif
 
                 <div class="card detail-card">
@@ -302,15 +286,10 @@
                         </div>
                         @if ($transaction->discount_amount > 0)
                             <div class="d-flex justify-content-between">
-                                <span">
-                                    Potongan voucher
-                                    @if ($transaction->voucher_code)
-                                        ({{ $transaction->voucher_code }})
-                                    @endif
-                                    </span>
-                                    <span class="text-success font-weight-bold">
-                                        -Rp {{ number_format($transaction->discount_amount, 0, ',', '.') }}
-                                    </span>
+                                <span>Potongan voucher</span>
+                                <span class="text-danger font-weight-bold">
+                                    -Rp {{ number_format($transaction->discount_amount, 0, ',', '.') }}
+                                </span>
                             </div>
                         @endif
                         @if ($transaction->unique_code > 0)
@@ -319,7 +298,7 @@
                                 <span">+Rp {{ number_format($transaction->unique_code, 0, ',', '.') }}</span>
                             </div>
                         @endif
-                        <div class="d-flex justify-content-between align-items-center pt-3">
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                             <span class="font-weight-bold text-dark">Total pembayaran</span>
                             <span class="payment-total">
                                 {{ $transaction->total_amount == 0 ? 'Gratis' : 'Rp ' . number_format($transaction->total_amount, 0, ',', '.') }}

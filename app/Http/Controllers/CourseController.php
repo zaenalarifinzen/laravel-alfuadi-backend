@@ -152,7 +152,7 @@ class CourseController extends Controller
         $basePrice = (int) $course->price;
         $discountAmount = intdiv($basePrice * $discountPercent, 100);
         $totalAmount = max(0, $basePrice - $discountAmount);
-        $invoiceNumber = 'INV-AF-' . now()->format('Ymd') . '-' . Str::upper(Str::random(8));
+        $invoiceNumber = 'INV-' . now()->format('Ymd') . '-' . Str::upper(Str::random(8));
         $buyerPhone = $request->string('whatsapp')->trim()->value();
 
         // 1. JIKA DISKON 100% ATAU KURSUS GRATIS (Langsung Lunas & Terdaftar)
@@ -251,7 +251,7 @@ class CourseController extends Controller
         }
 
         return redirect()->route('transactions.show', $transaction)
-            ->with('success', 'Pesanan dibuat. Lanjutkan pembayaran melalui Midtrans.');
+            ->with('success', 'Pesanan dibuat. Lanjutkan pembayaran sesuai nominal dibawah.');
     }
 
     /**

@@ -535,25 +535,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Metode Pembayaran -->
-                            <div class="checkout-card" id="paymentMethodCard">
-                                <div class="checkout-card-header">
-                                    <h5><i class="fas fa-university"></i> Metode Pembayaran</h5>
-                                </div>
-                                <div class="checkout-card-body">
-                                    <div class="alert alert-light border mb-0">
-                                        <div class="font-weight-bold mb-1">
-                                            <i class="fas fa-shield-alt text-success mr-1"></i>
-                                            Pembayaran aman melalui Midtrans
-                                        </div>
-                                        <div class="text-muted small">
-                                            Pilih metode pembayaran yang tersedia setelah menekan tombol
-                                            <strong>Bayar Sekarang</strong>.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- RIGHT COLUMN: Ringkasan Kursus, Voucher & Rincian Pembayaran -->
@@ -576,9 +557,9 @@
                                         @endif
                                         <div class="flex-grow-1">
                                             <div class="course-summary-title">{{ $courseTitle }}</div>
-                                            <p class="course-summary-mentor">
+                                            {{-- <p class="course-summary-mentor">
                                                 <i class="fas fa-user-tie mr-1 text-muted"></i> {{ $courseMentor }}
-                                            </p>
+                                            </p> --}}
                                         </div>
                                     </div>
 
@@ -628,10 +609,10 @@
                                     <div class="mt-4">
                                         <button type="button" id="btnSubmitCheckout" class="btn-checkout-submit"
                                             onclick="handleSubmitCheckout()">
-                                            <i class="fas fa-lock" id="btnSubmitIcon"></i>
                                             <span id="btnSubmitText">
                                                 {{ $coursePrice == 0 ? 'Daftar Sekarang' : 'Lanjutkan' }}
                                             </span>
+                                            <i class="fas fa-arrow-right" id="btnSubmitIcon"></i>
                                         </button>
                                     </div>
 
@@ -691,7 +672,7 @@
                 msgDiv.className = 'mt-2 small text-success';
                 msgDiv.innerHTML = `
                 <div class="d-flex align-items-center justify-content-between">
-                    <span><i class="fas fa-check-circle mr-1"></i> Voucher <strong>${code}</strong> berhasil diterapkan (${voucher.label})</span>
+                    <span><i class="fas fa-check-circle mr-1"></i> Voucher berhasil diterapkan</span>
                     <a href="javascript:void(0)" onclick="removeVoucher()" class="text-danger ml-2 font-weight-bold" style="text-decoration: underline;">Hapus</a>
                 </div>
             `;
@@ -724,8 +705,6 @@
             if (isFreeVoucher || isCourseFree) {
                 // Discount 100% or free course
                 total = 0;
-                // Hide payment methods for free enrollment
-                document.getElementById('paymentMethodCard').style.display = 'none';
 
                 // Update Price Shown & Discount
                 document.getElementById('rowDiscount').style.display = 'flex';
@@ -745,9 +724,6 @@
                 const discountedPrice = Math.max(0, courseData.basePrice - courseData.discountAmount);
                 total = discountedPrice;
 
-                // Show payment option for paid enrollment
-                document.getElementById('paymentMethodCard').style.display = 'block';
-
                 if (courseData.discountPercent > 0) {
                     document.getElementById('rowDiscount').style.display = 'flex';
                     document.getElementById('displayDiscountPercentTag').textContent = courseData.discountPercent + '%';
@@ -762,8 +738,8 @@
                 // Normal Button
                 const btnSubmit = document.getElementById('btnSubmitCheckout');
                 btnSubmit.className = 'btn-checkout-submit';
-                document.getElementById('btnSubmitIcon').className = 'fas fa-lock';
-                document.getElementById('btnSubmitText').textContent = 'Bayar Sekarang';
+                document.getElementById('btnSubmitIcon').className = 'fas fa-arrow-right';
+                document.getElementById('btnSubmitText').textContent = 'Lanjutkan';
 
             }
 
