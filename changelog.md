@@ -1,7 +1,7 @@
 # Change Log
-
 ## 1.3.4
-
+-   Pembayaran kursus sekarang melalui Midtrans
+-   Perbaikan halaman Quis
 -   Perbaikan margin bawah halaman materi kursus
 -   Tampilan nomor pada pilihan surat di halaman grouping
 

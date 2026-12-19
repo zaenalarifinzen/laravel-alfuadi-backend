@@ -4,12 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Course;
-use App\Models\Enrollment;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Midtrans\Config as MidtransConfig;
+use Midtrans\Snap;
 
 class CourseController extends Controller
 {
+    private const VOUCHERS = [
+        'ALFUADI100' => ['percent' => 100, 'label' => 'Diskon 100%'],
+        'BERKAH50' => ['percent' => 50, 'label' => 'Diskon 50%'],
+        'ALFUADI25' => ['percent' => 25, 'label' => 'Diskon 25%'],
+        'HEMAT20' => ['percent' => 20, 'label' => 'Diskon 20%'],
+    ];
+
     /**
      * Display a listing of the resource.
      */
@@ -104,25 +114,20 @@ class CourseController extends Controller
             return redirect()->route('learn', $course->slug)->with('info', 'Anda sudah terdaftar di kelas ini.');
         }
 
-        return view('pages.course.checkout', compact('course'));
+        return view('pages.course.checkout', [
+            'course' => $course,
+            'vouchers' => self::VOUCHERS,
+        ]);
     }
 
     /**
-     * Process course checkout (100% free bypass or bank transfer).
+     * Process course checkout (100% free bypass or Midtrans Snap).
      */
     public function processCheckout(Request $request, Course $course)
     {
         $request->validate([
-            'buyer_name' => 'nullable|string|max:255',
-            'buyer_email' => 'nullable|email|max:255',
             'whatsapp' => 'required|string|max:30',
             'voucher_code' => 'nullable|string|max:50',
-            'discount_percent' => 'nullable|numeric|min:0|max:100',
-            'discount_amount' => 'nullable|numeric|min:0',
-            'unique_code' => 'nullable|integer|min:0',
-            'total_amount' => 'nullable|numeric|min:0',
-            'bank_name' => 'nullable|string|max:100',
-            'bank_account' => 'nullable|string|max:100',
         ]);
 
         if (!auth()->check()) {
@@ -132,85 +137,121 @@ class CourseController extends Controller
         }
 
         $user = auth()->user();
-        $buyerName = $request->input('buyer_name', $user->name);
-        $buyerEmail = $request->input('buyer_email', $user->email);
-        $buyerPhone = $request->input('whatsapp', $user->phone ?? '-');
+        if ($user->isEnrolled($course)) {
+            return redirect()->route('learn', $course->slug)
+                ->with('info', 'Anda sudah terdaftar di kelas ini.');
+        }
 
-        $discountPercent = (float) $request->input('discount_percent', 0);
-        $discountAmount = (float) $request->input('discount_amount', 0);
-        $uniqueCode = (int) $request->input('unique_code', 0);
-        $totalAmount = (float) $request->input('total_amount', $course->price);
-        $voucherCode = $request->input('voucher_code');
-        $invoiceNumber = 'INV-AF-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
+        $voucherCode = strtoupper(trim((string) $request->input('voucher_code', '')));
+
+        if ($voucherCode !== '' && !array_key_exists($voucherCode, self::VOUCHERS)) {
+            return back()->withErrors(['voucher_code' => 'Kode voucher tidak valid.'])->withInput();
+        }
+
+        $discountPercent = $voucherCode === '' ? 0 : self::VOUCHERS[$voucherCode]['percent'];
+        $basePrice = (int) $course->price;
+        $discountAmount = intdiv($basePrice * $discountPercent, 100);
+        $totalAmount = max(0, $basePrice - $discountAmount);
+        $invoiceNumber = 'INV-' . now()->format('Ymd') . '-' . Str::upper(Str::random(8));
+        $buyerPhone = $request->string('whatsapp')->trim()->value();
 
         // 1. JIKA DISKON 100% ATAU KURSUS GRATIS (Langsung Lunas & Terdaftar)
-        if ($course->isFree() || $discountPercent >= 100 || $totalAmount <= 0) {
-            Transaction::create([
+        if ($course->isFree() || $totalAmount <= 0) {
+            $transaction = Transaction::create([
                 'user_id' => $user->id,
                 'course_id' => $course->id,
                 'invoice_code' => $invoiceNumber,
-                'base_price' => $course->price,
-                'discount_amount' => $course->price,
-                'discount_percent' => 100,
-                'voucher_code' => $voucherCode,
+                'base_price' => $basePrice,
+                'discount_amount' => $discountAmount,
+                'discount_percent' => $discountPercent,
+                'voucher_code' => $voucherCode ?: null,
                 'unique_code' => 0,
                 'total_amount' => 0,
                 'payment_method' => 'free_voucher',
-                'buyer_name' => $buyerName,
-                'buyer_email' => $buyerEmail,
+                'buyer_name' => $user->name,
+                'buyer_email' => $user->email,
                 'buyer_phone' => $buyerPhone,
                 'status' => 'paid',
                 'paid_at' => now(),
                 'notes' => 'Pendaftaran gratis via voucher / kursus cuma-cuma.',
             ]);
 
-            Enrollment::firstOrCreate([
-                'user_id' => $user->id,
-                'course_id' => $course->id,
-            ], [
-                'enrolled_at' => now(),
-            ]);
+            $transaction->markAsPaid();
 
             return redirect()->route('enrollments')->with('success', 'Selamat! Pendaftaran Anda di kelas ' . $course->title . ' berhasil secara gratis.');
         }
 
-        // 2. JIKA BERBAYAR (Simpan Transaksi dengan Status PENDING untuk transfer bank)
-        $bankName = $request->input('bank_name', 'Bank Syariah Indonesia (BSI)');
-        $bankAccount = $request->input('bank_account', '7188 2938 19');
+        $serverKey = config('services.midtrans.server_key');
+        $clientKey = config('services.midtrans.client_key');
+        $isProduction = (bool) config('services.midtrans.is_production');
+
+        if (!$serverKey || !$clientKey) {
+            Log::error('Midtrans checkout requested without configured API keys.', [
+                'course_id' => $course->id,
+            ]);
+
+            return back()->withErrors([
+                'payment' => 'Pembayaran online belum dikonfigurasi. Silakan hubungi administrator.',
+            ])->withInput();
+        }
 
         $transaction = Transaction::create([
             'user_id' => $user->id,
             'course_id' => $course->id,
             'invoice_code' => $invoiceNumber,
-            'base_price' => $course->price,
+            'base_price' => $basePrice,
             'discount_amount' => $discountAmount,
             'discount_percent' => $discountPercent,
-            'voucher_code' => $voucherCode,
-            'unique_code' => $uniqueCode,
+            'voucher_code' => $voucherCode ?: null,
+            'unique_code' => 0,
             'total_amount' => $totalAmount,
-            'payment_method' => 'bank_transfer',
-            'bank_name' => $bankName,
-            'bank_account' => $bankAccount,
-            'buyer_name' => $buyerName,
-            'buyer_email' => $buyerEmail,
+            'payment_method' => 'midtrans_snap',
+            'buyer_name' => $user->name,
+            'buyer_email' => $user->email,
             'buyer_phone' => $buyerPhone,
             'status' => 'pending',
-            'notes' => 'Menunggu transfer bank dan verifikasi CS.',
+            'notes' => 'Menunggu pembayaran melalui Midtrans Snap.',
         ]);
 
-        return redirect()->route('courses.checkout', $course->slug)->with('checkout_success', [
-            'invoice' => $transaction->invoice_code,
-            'transaction_id' => $transaction->id,
-            'course_id' => $course->id,
-            'course_title' => $course->title,
-            'course_slug' => $course->slug,
-            'buyer_name' => $transaction->buyer_name,
-            'buyer_email' => $transaction->buyer_email,
-            'buyer_phone' => $transaction->buyer_phone,
-            'total_amount' => $transaction->total_amount,
-            'bank_name' => $transaction->bank_name,
-            'bank_account' => $transaction->bank_account,
-        ]);
+        MidtransConfig::$serverKey = $serverKey;
+        MidtransConfig::$clientKey = $clientKey;
+        MidtransConfig::$isProduction = $isProduction;
+        MidtransConfig::$isSanitized = true;
+        MidtransConfig::$is3ds = true;
+
+        try {
+            $transaction->update([
+                'snap_token' => Snap::getSnapToken([
+                    'transaction_details' => [
+                        'order_id' => $transaction->invoice_code,
+                        'gross_amount' => $totalAmount,
+                    ],
+                    'item_details' => [[
+                        'id' => 'COURSE-' . $course->id,
+                        'price' => $totalAmount,
+                        'quantity' => 1,
+                        'name' => Str::limit($course->title, 50, ''),
+                    ]],
+                    'customer_details' => [
+                        'first_name' => Str::limit($user->name, 50, ''),
+                        'email' => $user->email,
+                        'phone' => $buyerPhone,
+                    ],
+                ]),
+            ]);
+        } catch (\Exception $exception) {
+            Log::error('Failed to create a Midtrans Snap token.', [
+                'transaction_id' => $transaction->id,
+                'exception' => $exception,
+            ]);
+
+            return back()->withErrors([
+                'payment' => 'Pembayaran belum dapat dimulai. Silakan coba lagi atau hubungi administrator.',
+            ])->withInput();
+        }
+
+        return redirect()->route('transactions.show', $transaction)
+            ->with('success', 'Pesanan dibuat. Lanjutkan pembayaran sesuai nominal dibawah.');
     }
 
     /**

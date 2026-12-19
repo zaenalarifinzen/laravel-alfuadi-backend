@@ -10,7 +10,8 @@ class TransactionController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $transactions = $user->transactions;
+
+        $transactions = $user->transactions()->orderBy('created_at', 'desc')->get();
 
         return view('pages.transaction.index', compact('transactions'));
     }

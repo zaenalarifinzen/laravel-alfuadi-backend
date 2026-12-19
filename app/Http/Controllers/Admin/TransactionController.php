@@ -84,6 +84,10 @@ class TransactionController extends Controller
      */
     public function reject(Request $request, Transaction $transaction)
     {
+        if ($transaction->isPaid()) {
+            return redirect()->back()->with('error', 'Transaksi lunas tidak dapat dibatalkan.');
+        }
+
         $request->validate([
             'notes' => 'nullable|string|max:255',
         ]);

@@ -449,15 +449,7 @@
         $coursePrice = isset($course->price) ? (float) $course->price : 250000;
         $courseThumbnail = $course->thumbnail ?? null;
         $courseMentor = $course->mentor->name ?? 'Ustadz Pembimbing Al-Fuadi';
-        $courseCategory = $course->category->name ?? 'Kategori Nahwu';
-        $courseSlug = $course->slug ?? 'kursus';
-        $uniqueCode = rand(100, 399);
-        $initialTotal = $coursePrice > 0 ? $coursePrice + $uniqueCode : 0;
-
-        // CS Setting data
-        $csPhone = '6281234567890';
-        $csPhoneDisplay = '0812-3456-7890';
-        $csName = 'CS Al-Fuadi';
+        $initialTotal = $coursePrice;
     @endphp
 
     <div class="main-content">
@@ -468,6 +460,15 @@
 
             <div class="section-body">
                 @include('layouts.alert')
+                @if ($errors->any())
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
                 <!-- Digital Product Notice -->
                 <div class="digital-product-notice">
@@ -487,16 +488,7 @@
                 <form id="checkoutForm"
                     action="{{ isset($course) ? route('courses.checkout.process', $course->slug) : '#' }}" method="POST">
                     @csrf
-                    <input type="hidden" name="course_id" value="{{ $course->id ?? 1 }}">
-                    <input type="hidden" name="base_price" id="inputBasePrice" value="{{ $coursePrice }}">
-                    <input type="hidden" name="unique_code" id="inputUniqueCode"
-                        value="{{ $coursePrice > 0 ? $uniqueCode : 0 }}">
-                    <input type="hidden" name="discount_amount" id="inputDiscountAmount" value="0">
-                    <input type="hidden" name="discount_percent" id="inputDiscountPercent" value="0">
-                    <input type="hidden" name="total_amount" id="inputTotalAmount" value="{{ $initialTotal }}">
                     <input type="hidden" name="voucher_code" id="inputVoucherCode" value="">
-                    <input type="hidden" name="bank_name" id="inputBankName" value="BSI">
-                    <input type="hidden" name="bank_account" id="inputBankAccount" value="7188293819">
 
                     <div class="row">
                         <!-- LEFT COLUMN: Data Pemesan & Metode Pembayaran -->
@@ -536,83 +528,9 @@
                                         </div>
                                         <div class="col-12 form-group mb-0">
                                             <label class="font-weight-600">Nomor WhatsApp / HP Aktif</label>
-                                            <input type="tel" class="form-control" name="whatsapp" id="inputWhatsapp"
+                                            <input type="number" maxlength="13" class="form-control" name="whatsapp" id="inputWhatsapp"
                                                 value="{{ auth()->user()->phone ?? old('whatsapp', '') }}"
                                                 placeholder="Contoh: 081234567890" required>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Metode Pembayaran -->
-                            <div class="checkout-card" id="paymentMethodCard">
-                                <div class="checkout-card-header">
-                                    <h5><i class="fas fa-university"></i> Metode Pembayaran</h5>
-                                </div>
-                                <div class="checkout-card-body">
-
-                                    <div class="bank-option-card selected"
-                                        onclick="selectBank(this, 'BSI', '7188 2938 19', 'Yayasan Al-Fuadi Indonesia')">
-                                        <div class="bank-info">
-                                            <span class="bank-badge bsi">
-                                                <img src="{{ asset('img/payment/bsi.webp') }}" alt="BSI">
-                                            </span>
-
-                                            <div class="bank-details">
-                                                <div class="bank-name">Transfer ke Bank BSI</div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-control custom-radio">
-                                            <input type="radio" name="bank_radio" class="custom-control-input" checked>
-                                            <label class="custom-control-label"></label>
-                                        </div>
-                                    </div>
-
-                                    <div class="bank-option-card"
-                                        onclick="selectBank(this, 'Bank Central Asia (BCA)', '829 019 2841', 'Al-Fuadi Learning Center')">
-                                        <div class="bank-info">
-                                            <span class="bank-badge bca">
-                                                <img src="{{ asset('img/payment/bca.webp') }}" alt="BCA">
-                                            </span>
-                                            <div class="bank-details">
-                                                <div class="bank-name">Transfer ke Bank BCA</div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-control custom-radio">
-                                            <input type="radio" name="bank_radio" class="custom-control-input">
-                                            <label class="custom-control-label"></label>
-                                        </div>
-                                    </div>
-
-                                    <div class="bank-option-card"
-                                        onclick="selectBank(this, 'Seabank (BKE)', '829 019 2841', 'Al-Fuadi Learning Center')">
-                                        <div class="bank-info">
-                                            <span class="bank-badge sea">
-                                                <img src="{{ asset('img/payment/seabank.webp') }}" alt="Seabank">
-                                            </span>
-                                            <div class="bank-details">
-                                                <div class="bank-name">Transfer ke Bank Seabank</div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-control custom-radio">
-                                            <input type="radio" name="bank_radio" class="custom-control-input">
-                                            <label class="custom-control-label"></label>
-                                        </div>
-                                    </div>
-
-                                    <div class="bank-option-card"
-                                        onclick="selectBank(this, 'Dana', '0829 019 2841', 'Al-Fuadi Learning Center')">
-                                        <div class="bank-info">
-                                            <span class="bank-badge dana">
-                                                <img src="{{ asset('img/payment/dana.webp') }}" alt="Dana">
-                                            </span>
-                                            <div class="bank-details">
-                                                <div class="bank-name">Transfer ke E-Wallet Dana</div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-control custom-radio">
-                                            <input type="radio" name="bank_radio" class="custom-control-input">
-                                            <label class="custom-control-label"></label>
                                         </div>
                                     </div>
                                 </div>
@@ -639,9 +557,9 @@
                                         @endif
                                         <div class="flex-grow-1">
                                             <div class="course-summary-title">{{ $courseTitle }}</div>
-                                            <p class="course-summary-mentor">
+                                            {{-- <p class="course-summary-mentor">
                                                 <i class="fas fa-user-tie mr-1 text-muted"></i> {{ $courseMentor }}
-                                            </p>
+                                            </p> --}}
                                         </div>
                                     </div>
 
@@ -676,12 +594,6 @@
                                             <span id="displayDiscountAmount">-Rp 0</span>
                                         </div>
 
-                                        <div class="price-row" id="rowUniqueCode">
-                                            <span>Kode Unik Pembayaran</span>
-                                            <span id="displayUniqueCode">+Rp
-                                                {{ number_format($uniqueCode, 0, ',', '.') }}</span>
-                                        </div>
-
                                         <div class="price-row total-row">
                                             <span>Total Bayar</span>
                                             <span class="total-amount" id="displayTotalAmount">
@@ -697,10 +609,10 @@
                                     <div class="mt-4">
                                         <button type="button" id="btnSubmitCheckout" class="btn-checkout-submit"
                                             onclick="handleSubmitCheckout()">
-                                            <i class="fas fa-lock" id="btnSubmitIcon"></i>
                                             <span id="btnSubmitText">
-                                                {{ $coursePrice == 0 ? 'Daftar Sekarang' : 'Bayar Sekarang' }}
+                                                {{ $coursePrice == 0 ? 'Daftar Sekarang' : 'Lanjutkan' }}
                                             </span>
+                                            <i class="fas fa-arrow-right" id="btnSubmitIcon"></i>
                                         </button>
                                     </div>
 
@@ -719,171 +631,23 @@
         </section>
     </div>
 
-    <!-- MODAL INSTRUKSI PEMBAYARAN & KONFIRMASI CS (DITAMPILKAN SETELAH CHECKOUT) -->
-    <div class="modal fade confirmation-modal" id="orderConfirmationModal" tabindex="-1" role="dialog"
-        aria-hidden="true" data-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h4><i class="fas fa-clock mr-2"></i> Menunggu Pembayaran</h4>
-                    </div>
-                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body p-4">
-                    <!-- Info Nomor Invoice & Nominal -->
-                    <div class="row align-items-center mb-4">
-                        <div class="col-md-6 mb-3 mb-md-0">
-                            <span class="small">Nomor Pesanan:</span>
-                            <div class="font-weight-bold text-dark font-size-h5 d-flex align-items-center gap-2">
-                                <span id="modalInvoiceNumber">INV-AF-{{ date('Ymd') }}-{{ rand(1000, 9999) }}</span>
-                            </div>
-                            <div class="small mt-1">Kelas: <strong>{{ $courseTitle }}</strong></div>
-                        </div>
-                    </div>
-
-                    <div class="card border-0">
-                        <div class="card-body">
-                            <span class="small mb-2">Total yang Harus Ditransfer:</span>
-                            <div class="d-flex align-items-center justify-content-md-start gap-2">
-                                <span class="h4 font-weight-bold text-primary mb-0 mr-2" id="modalTotalTransfer">Rp
-                                    {{ number_format($initialTotal, 0, ',', '.') }}</span>
-                                <button type="button" class="copy-btn" onclick="copyText('modalRawTransferAmount')">
-                                    <i class="far fa-copy mr-1"></i> Salin
-                                </button>
-                                <span id="modalRawTransferAmount" style="display: none;">{{ $initialTotal }}</span>
-                            </div>
-                            <small class="text-danger font-weight-600">
-                                *Transfer tepat sesuai 3 digit kode unik agar mudah diverifikasi.
-                            </small>
-                        </div>
-                    </div>
-
-                    <!-- Rekening Tujuan Transfer -->
-                    <div class="card border-0 mb-4">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap">
-                                <div>
-                                    <span class="mb-2" id="modalBankNameBadge">Bank Syariah Indonesia
-                                        (BSI)</span>
-                                    <div class="h5 font-weight-bold text-dark mb-1">
-                                        <span id="modalAccountNumber">7188 2938 19</span>
-                                        <button type="button" class="copy-btn ml-2"
-                                            onclick="copyText('modalAccountNumber')">
-                                            <i class="far fa-copy mr-1"></i> Salin
-                                        </button>
-                                    </div>
-                                    <div class="small">Atas Nama: <strong id="modalAccountHolder">Yayasan
-                                            Al-Fuadi Indonesia</strong></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Langkah Selanjutnya -->
-                    <div class="mt-4">
-                        <h6 class="font-weight-bold small text-uppercase">Petunjuk Pembayaran:</h6>
-                        <ol class="small pl-3 mb-0">
-                            <li>Lakukan transfer ke rekening bank di atas sebesar <strong id="modalStepAmount">Rp
-                                    {{ number_format($initialTotal, 0, ',', '.') }}</strong>.</li>
-                            <li>Simpan bukti transfer (struk ATM / screenshot m-Banking).</li>
-                            <li>Verifikasi pembayaran akan dilakukan dalam 5-15 menit.</li>
-                            <li>Kelas akan langsung terbuka di menu <strong>Kelas Saya</strong> setelah diverifikasi.</li>
-                            <li>Hubungi kami jika mengalami kendala.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification Container untuk Feedback Salin -->
-    <div id="copyToast"
-        style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); font-size: 0.9rem; align-items: center; gap: 8px;">
-        <i class="fas fa-check-circle text-success"></i>
-        <span id="copyToastText">Berhasil disalin ke clipboard!</span>
-    </div>
 @endsection
 
 @push('scripts')
     <script>
         // State Data Checkout
         const courseData = {
-            title: @json($courseTitle),
-            slug: @json($courseSlug),
             basePrice: {{ $coursePrice }},
-            uniqueCode: {{ $coursePrice > 0 ? $uniqueCode : 0 }},
             discountPercent: 0,
             discountAmount: 0,
-            isFree: {{ $coursePrice == 0 ? 'true' : 'false' }},
-            selectedBank: {
-                name: 'Bank Syariah Indonesia (BSI)',
-                account: '7188 2938 19',
-                holder: 'Yayasan Al-Fuadi Indonesia',
-                logo: '{{ asset('img/payment/bsi.webp') }}'
-            },
-            csPhone: @json($csPhone),
-            invoice: 'INV-AF-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math
-                .random() * 9000)
         };
 
         // Valid Voucher
-        const validVouchers = {
-            'ALFUADI100': {
-                percent: 100,
-                label: 'Diskon 100%'
-            },
-            'BERKAH50': {
-                percent: 50,
-                label: 'Diskon 50%'
-            },
-            'ALFUADI25': {
-                percent: 25,
-                label: 'Diskon 25%'
-            },
-            'HEMAT20': {
-                percent: 20,
-                label: 'Diskon 20%'
-            }
-        };
+        const validVouchers = @json($vouchers);
 
         // Format Rupiah Helper
         function formatRupiah(amount) {
             return 'Rp ' + Number(amount).toLocaleString('id-ID');
-        }
-
-        function getBankLogoPath(bankName) {
-            const bankLogoMap = {
-                'BSI': '{{ asset('img/payment/bsi.webp') }}',
-                'Bank Central Asia (BCA)': '{{ asset('img/payment/bca.webp') }}',
-                'Seabank (BKE)': '{{ asset('img/payment/seabank.webp') }}',
-                'Dana': '{{ asset('img/payment/dana.webp') }}'
-            };
-
-            return bankLogoMap[bankName] || '{{ asset('img/payment/bsi.webp') }}';
-        }
-
-        // Bank Selection Handler
-        function selectBank(cardElement, bankName, accountNumber, accountHolder) {
-            document.querySelectorAll('.bank-option-card').forEach(card => {
-                card.classList.remove('selected');
-                const radio = card.querySelector('input[type="radio"]');
-                if (radio) radio.checked = false;
-            });
-            cardElement.classList.add('selected');
-            const activeRadio = cardElement.querySelector('input[type="radio"]');
-            if (activeRadio) activeRadio.checked = true;
-
-            courseData.selectedBank = {
-                name: bankName,
-                account: accountNumber,
-                holder: accountHolder,
-                logo: getBankLogoPath(bankName)
-            };
-            document.getElementById('inputBankName').value = bankName;
-            document.getElementById('inputBankAccount').value = accountNumber;
         }
 
         // Voucher Apply & Calculate Discount
@@ -902,13 +666,13 @@
             if (validVouchers[code]) {
                 const voucher = validVouchers[code];
                 courseData.discountPercent = voucher.percent;
-                courseData.discountAmount = (courseData.basePrice * voucher.percent) / 100;
+                courseData.discountAmount = Math.floor((courseData.basePrice * voucher.percent) / 100);
 
                 msgDiv.style.display = 'block';
                 msgDiv.className = 'mt-2 small text-success';
                 msgDiv.innerHTML = `
                 <div class="d-flex align-items-center justify-content-between">
-                    <span><i class="fas fa-check-circle mr-1"></i> Voucher <strong>${code}</strong> berhasil diterapkan (${voucher.label})</span>
+                    <span><i class="fas fa-check-circle mr-1"></i> Voucher berhasil diterapkan</span>
                     <a href="javascript:void(0)" onclick="removeVoucher()" class="text-danger ml-2 font-weight-bold" style="text-decoration: underline;">Hapus</a>
                 </div>
             `;
@@ -941,11 +705,6 @@
             if (isFreeVoucher || isCourseFree) {
                 // Discount 100% or free course
                 total = 0;
-                courseData.isFree = true;
-
-                // Hide bank number and unique code
-                document.getElementById('paymentMethodCard').style.display = 'none';
-                document.getElementById('rowUniqueCode').style.display = 'none';
 
                 // Update Price Shown & Discount
                 document.getElementById('rowDiscount').style.display = 'flex';
@@ -960,20 +719,10 @@
                 btnSubmit.className = 'btn-checkout-submit is-free-btn';
                 document.getElementById('btnSubmitText').textContent = 'Lanjutkan';
 
-                // Update Hidden Inputs
-                document.getElementById('inputUniqueCode').value = 0;
-                document.getElementById('inputDiscountPercent').value = 100;
-                document.getElementById('inputDiscountAmount').value = courseData.basePrice;
-                document.getElementById('inputTotalAmount').value = 0;
             } else {
                 // Paid
-                courseData.isFree = false;
                 const discountedPrice = Math.max(0, courseData.basePrice - courseData.discountAmount);
-                total = discountedPrice + courseData.uniqueCode;
-
-                // Show bank number and unique code
-                document.getElementById('paymentMethodCard').style.display = 'block';
-                document.getElementById('rowUniqueCode').style.display = 'flex';
+                total = discountedPrice;
 
                 if (courseData.discountPercent > 0) {
                     document.getElementById('rowDiscount').style.display = 'flex';
@@ -989,14 +738,9 @@
                 // Normal Button
                 const btnSubmit = document.getElementById('btnSubmitCheckout');
                 btnSubmit.className = 'btn-checkout-submit';
-                document.getElementById('btnSubmitIcon').className = 'fas fa-lock';
-                document.getElementById('btnSubmitText').textContent = 'Bayar Sekarang';
+                document.getElementById('btnSubmitIcon').className = 'fas fa-arrow-right';
+                document.getElementById('btnSubmitText').textContent = 'Lanjutkan';
 
-                // Update Hidden Inputs
-                document.getElementById('inputUniqueCode').value = courseData.uniqueCode;
-                document.getElementById('inputDiscountPercent').value = courseData.discountPercent;
-                document.getElementById('inputDiscountAmount').value = courseData.discountAmount;
-                document.getElementById('inputTotalAmount').value = total;
             }
 
             return total;
@@ -1006,99 +750,25 @@
         function handleSubmitCheckout() {
             const form = document.getElementById('checkoutForm');
 
-            // Validasi WhatsApp input if blank
             const waInput = document.getElementById('inputWhatsapp');
             if (waInput && !waInput.value.trim()) {
-                alert('Silakan masukkan nomor WhatsApp Anda untuk konfirmasi aktivasi kelas.');
+                alert('Silakan masukkan nomor WhatsApp Anda.');
                 waInput.focus();
                 return;
             }
 
             recalculateTotal();
 
-            // Tampilkan status loading di tombol
             const btnSubmit = document.getElementById('btnSubmitCheckout');
             btnSubmit.disabled = true;
             btnSubmit.innerHTML =
                 '<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span> Memproses pesanan...';
 
-            // Submit form ke server (tersimpan ke database transactions)
             form.submit();
         }
 
-        // Buka Modal Instruksi Pembayaran & Kontak CS
-        function openConfirmationModal(totalAmount, customInvoice = null, customBankName = null, customBankAccount = null) {
-            const buyerName = document.querySelector('input[name="buyer_name"]')?.value || 'Peserta';
-            const buyerEmail = document.querySelector('input[name="buyer_email"]')?.value || '-';
-            const buyerWa = document.getElementById('inputWhatsapp')?.value || '-';
-
-            const invoiceCode = customInvoice || courseData.invoice;
-            const bankName = customBankName || courseData.selectedBank.name;
-            const bankAccount = customBankAccount || courseData.selectedBank.account;
-            const bankHolder = courseData.selectedBank.holder;
-
-            // Set Isi Modal
-            document.getElementById('modalInvoiceNumber').textContent = invoiceCode;
-            document.getElementById('modalTotalTransfer').textContent = formatRupiah(totalAmount);
-            document.getElementById('modalRawTransferAmount').textContent = totalAmount;
-            document.getElementById('modalStepAmount').textContent = formatRupiah(totalAmount);
-
-            const selectedBankLogo = getBankLogoPath(bankName);
-            document.getElementById('modalBankNameBadge').innerHTML = `
-                <img src="${selectedBankLogo}" alt="${bankName}" title="${bankName}">
-            `;
-            document.getElementById('modalAccountNumber').textContent = bankAccount;
-            document.getElementById('modalAccountHolder').textContent = bankHolder;
-
-            $('#orderConfirmationModal').modal('show');
-        }
-
-        // Salin Teks ke Clipboard Helper
-        function copyText(elementId) {
-            const element = document.getElementById(elementId);
-            if (!element) return;
-
-            const text = element.innerText || element.textContent;
-            navigator.clipboard.writeText(text.trim()).then(() => {
-                showToast('Berhasil disalin: ' + text.trim());
-            }).catch(err => {
-                // Fallback
-                const textarea = document.createElement('textarea');
-                textarea.value = text.trim();
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast('Berhasil disalin: ' + text.trim());
-            });
-        }
-
-        // Toast Feedback
-        function showToast(message) {
-            const toast = document.getElementById('copyToast');
-            const text = document.getElementById('copyToastText');
-            text.textContent = message;
-            toast.style.display = 'flex';
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 2500);
-        }
-
-        // Cek jika halaman dimuat dengan session checkout_success dari server
         document.addEventListener('DOMContentLoaded', () => {
             recalculateTotal();
-
-            @if (session('checkout_success'))
-                const successData = @json(session('checkout_success'));
-                if (successData) {
-                    openConfirmationModal(
-                        successData.total_amount,
-                        successData.invoice,
-                        successData.bank_name,
-                        successData.bank_account
-                    );
-                }
-            @endif
         });
     </script>
 @endpush
