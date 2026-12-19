@@ -1,5 +1,9 @@
 # Change Log
 
+## 1.3.4
+-   Pembayaran kursus sekarang melalui Midtrans
+-   Perbaikan halaman Quis
+
 ## 1.3.3
 
 -   Pembaharuan tampilan kursus.
