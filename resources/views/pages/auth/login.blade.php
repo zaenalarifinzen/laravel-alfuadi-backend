@@ -63,7 +63,7 @@
 
                 <div class="form-group">
                     <div class="custom-control custom-checkbox">
-                        <input type="checkbox" name="remember" class="custom-control-input" tabindex="3" id="remember">
+                        <input type="checkbox" name="remember" class="custom-control-input" tabindex="3" id="remember" checked>
                         <label class="custom-control-label" for="remember">Ingat Saya</label>
                     </div>
                 </div>

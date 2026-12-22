@@ -173,12 +173,12 @@ class CourseController extends Controller
                 'buyer_phone' => $buyerPhone,
                 'status' => 'paid',
                 'paid_at' => now(),
-                'notes' => 'Pendaftaran gratis via voucher / kursus cuma-cuma.',
+                'notes' => 'Pendaftaran gratis via voucher.',
             ]);
 
             $transaction->markAsPaid();
 
-            return redirect()->route('enrollments')->with('success', 'Selamat! Pendaftaran Anda di kelas ' . $course->title . ' berhasil secara gratis.');
+            return redirect()->route('enrollments')->with('success', 'Selamat! Pendaftaran Anda di kelas ' . $course->title . ' berhasil.');
         }
 
         $serverKey = config('services.midtrans.server_key');

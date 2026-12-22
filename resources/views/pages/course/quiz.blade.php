@@ -669,11 +669,11 @@
             // Update Question Text
             const $qText = $("#question-text");
             $qText.text(currentQuiz.question);
-            if (hasArabic(currentQuiz.question)) {
-                $qText.addClass("is-arabic");
-            } else {
-                $qText.removeClass("is-arabic");
-            }
+            // if (hasArabic(currentQuiz.question)) {
+            //     $qText.addClass("is-arabic");
+            // } else {
+            //     $qText.removeClass("is-arabic");
+            // }
 
             // Options mapping
             const options = [{

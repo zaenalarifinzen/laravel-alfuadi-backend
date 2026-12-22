@@ -25,7 +25,7 @@ class UpdateUserRequest extends FormRequest
             'name' => 'required|max:100|min:3',
             'email' => 'required|email',
             'phone' => 'required',
-            'roles' => 'required|in:administrator,operator,user,guest',
+            'roles' => 'required|in:administrator,manager,editor,user,guest',
         ];
     }
 }

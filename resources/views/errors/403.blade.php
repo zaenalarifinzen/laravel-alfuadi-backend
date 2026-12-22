@@ -15,7 +15,7 @@
             </div>
             <div class="page-search">
                 <div class="mt-3">
-                    <a href="home">Kembali</a>
+                    <a href="/">Kembali</a>
                 </div>
             </div>
         </div>

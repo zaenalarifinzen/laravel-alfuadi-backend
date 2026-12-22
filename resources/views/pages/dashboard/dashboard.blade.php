@@ -59,7 +59,7 @@
                             </div>
                         </div>
 
-                        @if (auth()->user()->roles === 'administrator' || auth()->user()->roles === 'operator')
+                        @if (auth()->user()->roles === 'administrator' || auth()->user()->roles === 'editor')
                             <div class="col-12 col-lg-6 mb-4">
                                 <div class="card shadow-sm border-0 h-100">
                                     <div class="card-header bg-light">
