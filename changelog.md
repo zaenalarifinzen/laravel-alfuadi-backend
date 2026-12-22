@@ -1,4 +1,10 @@
 # Change Log
+
+## 1.3.5
+-   Perbaikan RTL eror di soal Quis
+-   Penambahan roles baru: manager dan editor
+-   Perbaikan URL kosong di error page
+
 ## 1.3.4
 -   Pembayaran kursus sekarang melalui Midtrans
 -   Perbaikan halaman Quis
