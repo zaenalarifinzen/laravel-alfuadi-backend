@@ -34,20 +34,6 @@
             z-index: 2;
         }
 
-        .homepage-badge-top {
-            background-color: #e9fbf8;
-            color: #138a84;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 6px 16px;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #c2f2ea;
-        }
-
         .homepage-title {
             color: #103d3a;
             font-size: 44px;
@@ -695,12 +681,6 @@
             color: #e6f3f1;
         }
 
-        html[data-theme="dark"] .homepage-badge-top {
-            background-color: #123330;
-            border-color: #1f4d49;
-            color: #5eead4;
-        }
-
         html[data-theme="dark"] .homepage-lead,
         html[data-theme="dark"] .homepage-section-lead {
             color: #9fb8b4;
@@ -1015,10 +995,6 @@
                 <div class="homepage-hero-grid">
                     <div class="hero-left">
                         @guest
-                            <div class="homepage-badge-top">
-                                <i class="fas fa-sparkles"></i> Metode Pembelajaran Nahwu Modern & Terstruktur
-                            </div>
-
                             <h1 class="homepage-title">
                                 Kuasai Ilmu <span>Nahwu</span> dengan Mudah & Efektif
                             </h1>
@@ -1057,10 +1033,6 @@
                                 </div>
                             </div>
                         @else
-                            <div class="homepage-badge-top">
-                                <i class="fas fa-user-check"></i> Selamat Datang Kembali
-                            </div>
-
                             <h1 class="homepage-title">
                                 Halo, <span>{{ auth()->user()->name }}</span>
                             </h1>
