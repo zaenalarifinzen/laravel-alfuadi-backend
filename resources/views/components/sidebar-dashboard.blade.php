@@ -9,23 +9,26 @@
         <ul class="sidebar-menu">
             <li class="menu-header">Dashboard</li>
             <li class='{{ Request::is('dashboard') ? 'active' : '' }}'>
-                <a class="nav-link" href="{{ route('dashboard') }}"><i class="fas fa-house"></i> <span>Dashboard</span></a>
+                <a class="nav-link" href="{{ route('dashboard') }}"><i class="fas fa-house"></i>
+                    <span>Dashboard</span></a>
             </li>
 
-            @if (auth()->check())
+            @if (auth()->check() &&
+                    (auth()->user() && (auth()->user()->roles === 'administrator' || auth()->user()->roles === 'manager')))
                 <li class="menu-header">Kelas Online</li>
                 <li class="{{ $type_menu === 'courses' ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route ('dashboard.courses.index')}}"><i class="fas fa-chalkboard-user"></i>
+                    <a class="nav-link" href="{{ route('dashboard.courses.index') }}"><i
+                            class="fas fa-chalkboard-user"></i>
                         <span>Kelas Online</span></a>
                 </li>
                 <li class="{{ $type_menu === 'transactions' ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route('dashboard.transactions.index') }}"><i class="fas fa-receipt"></i>
+                    <a class="nav-link" href="{{ route('dashboard.transactions.index') }}"><i
+                            class="fas fa-receipt"></i>
                         <span>Transaksi Pesanan</span></a>
                 </li>
-                <li class="nav-item dropdown {{ Request::is('dashboard/exercises') || 
-                    Request::is('dashboard/exercise-levels') ? 'active' : '' }}">
-                    <a href="#" class="nav-link has-dropdown"><i
-                            class="fas fa-file-signature"></i>
+                <li
+                    class="nav-item dropdown {{ Request::is('dashboard/exercises') || Request::is('dashboard/exercise-levels') ? 'active' : '' }}">
+                    <a href="#" class="nav-link has-dropdown"><i class="fas fa-file-signature"></i>
                         <span>Latihan</span></a>
                     <ul class="dropdown-menu">
                         <li class="{{ $type_menu === 'dashboard.exercises.exercise-level' ? 'active' : '' }}">

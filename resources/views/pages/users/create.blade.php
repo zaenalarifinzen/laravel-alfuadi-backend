@@ -92,20 +92,25 @@
                                                 <span class="selectgroup-button">Administrator</span>
                                             </label>
                                             <label class="selectgroup-item">
-                                                <input type="radio" name="roles" value="operator"
+                                                <input type="radio" name="roles" value="manager"
                                                     class="selectgroup-input">
-                                                <span class="selectgroup-button">Operator</span>
+                                                <span class="selectgroup-button">Manager</span>
+                                            </label>
+                                            <label class="selectgroup-item">
+                                                <input type="radio" name="roles" value="editor"
+                                                    class="selectgroup-input">
+                                                <span class="selectgroup-button">Editor</span>
                                             </label>
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="roles" value="user"
-                                                    class="selectgroup-input">
+                                                    class="selectgroup-input" checked>
                                                 <span class="selectgroup-button">User</span>
                                             </label>
                                         </div>
                                     </div>
                             </div>
                             <div class="card-footer text-left">
-                                <button class="btn btn-primary">Submit</button>
+                                <button class="btn btn-primary">Buat</button>
                             </div>
                             </form>
                         </div>

@@ -78,19 +78,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
     });
 
-    // Administrator & Operator Only
-    Route::middleware(['roles:administrator,operator'])->group(function () {
-        // Dashboard Panel
-        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-        // Custom wordgroup routes
-        Route::get('/wordgroups/grouping', [WordGroupController::class, 'grouping'])->name('wordgroups.grouping');
-        Route::post('/wordgroups/save', [WordGroupController::class, 'save'])->name('wordgroups.save');
-        Route::post('/wordgroups/multiple-update', [WordGroupController::class, 'multipleUpdate'])->name('wordgroups.multiple-update');
-        Route::post('/wordgroups/merge', [WordGroupController::class, 'merge'])->name('wordgroups.merge');
-        Route::post('/wordgroups/split', [WordGroupController::class, 'split'])->name('wordgroups.split');
-        Route::post('/wordgroups/complete', [WordGroupController::class, 'completeOrderNumber'])->name('wordgroups.complete');
-
+    // Administrator and Manager Only
+    Route::middleware(['roles:administrator,manager'])->group(function() {
         // Dashboard
         Route::prefix('dashboard')->name('dashboard.')->group(function () {
             // Categories
@@ -154,7 +143,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/exercise-level/{id}/deactivate', [ExerciseLevelController::class, 'deactivate'])->name('exercise-level.deactivate');
             Route::resource('new-exercise', ExerciseController::class);
         });
+    });
 
+    // Administrator & Editor Only
+    Route::middleware(['roles:administrator,manager,editor'])->group(function () {
+        // Dashboard Panel
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Custom wordgroup routes
+        Route::get('/wordgroups/grouping', [WordGroupController::class, 'grouping'])->name('wordgroups.grouping');
+        Route::post('/wordgroups/save', [WordGroupController::class, 'save'])->name('wordgroups.save');
+        Route::post('/wordgroups/multiple-update', [WordGroupController::class, 'multipleUpdate'])->name('wordgroups.multiple-update');
+        Route::post('/wordgroups/merge', [WordGroupController::class, 'merge'])->name('wordgroups.merge');
+        Route::post('/wordgroups/split', [WordGroupController::class, 'split'])->name('wordgroups.split');
+        Route::post('/wordgroups/complete', [WordGroupController::class, 'completeOrderNumber'])->name('wordgroups.complete');
 
         // Custom words routes
         Route::post('words/sync', [WordController::class, 'sync'])->name('words.sync');
@@ -164,8 +166,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('words', WordController::class);
     });
 
-    // Administrator, Operator and User Only
-    Route::middleware(['roles:administrator,operator,user'])->group(function () {
+    // Administrator, Manager, Editor and User Only
+    Route::middleware(['roles:administrator,manager,editor,user'])->group(function () {
 
         Route::get('/exercise', [ExerciseLevelController::class, 'userIndex'])->name('exercise-level.index');
         Route::get('/exercise/list/{level}', [ExerciseController::class, 'getExerciseList'])->name('exercise.list');

@@ -88,10 +88,16 @@
                                                 <span class="selectgroup-button">Administrator</span>
                                             </label>
                                             <label class="selectgroup-item">
-                                                <input type="radio" name="roles" value="operator"
+                                                <input type="radio" name="roles" value="manager"
                                                     class="selectgroup-input"
-                                                    @if ($user->roles == 'operator') checked @endif>
-                                                <span class="selectgroup-button">Operator</span>
+                                                    @if ($user->roles == 'manager') checked @endif>
+                                                <span class="selectgroup-button">Manager</span>
+                                            </label>
+                                            <label class="selectgroup-item">
+                                                <input type="radio" name="roles" value="editor"
+                                                    class="selectgroup-input"
+                                                    @if ($user->roles == 'editor') checked @endif>
+                                                <span class="selectgroup-button">Editor</span>
                                             </label>
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="roles" value="user"
