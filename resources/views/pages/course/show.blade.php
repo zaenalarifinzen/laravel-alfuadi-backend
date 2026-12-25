@@ -54,7 +54,7 @@
                                         <li class="list-group-item border-0 p-0">
                                             @if ($isEnrolled)
                                                 <a href="{{ route('learn', ['course' => $course->slug, 'lesson' => $lesson->id]) }}"
-                                                    class="list-group-item-action d-flex justify-content-between align-items-center p-2 text-decoration-none"
+                                                    class="list-group-item-action d-flex justify-content-between align-items-center p-2 text-dark text-decoration-none"
                                                     aria-label="Buka materi: {{ $lesson->title }}">
                                                     <span class="mr-4">
                                                         {{ $loop->iteration }}. {{ $lesson->title }}

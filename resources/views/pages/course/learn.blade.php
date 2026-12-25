@@ -877,7 +877,7 @@
                                     <i class="fa-regular fa-circle"></i>
                                 @endif
                             </span>
-                            <span class="learn-lesson-title">{{ $displayTitle }}</span>
+                            <span class="learn-lesson-title">{{ $loop->iteration }}. {{ $displayTitle }}</span>
                         </a>
                     @endforeach
                 @endforeach
@@ -893,7 +893,7 @@
                 </div>
 
                 <!-- Main Lesson Title -->
-                <h4 class="learn-content-title text-primary">{{ $currentLesson->title }}</h4>
+                <h4 class="learn-content-title text-primary">{{ $currentLesson->display_order }}. {{ $currentLesson->title }}</h4>
 
                 <!-- Optional Video Player -->
                 @if ($embedVideoUrl)
