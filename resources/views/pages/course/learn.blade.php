@@ -877,7 +877,7 @@
                                     <i class="fa-regular fa-circle"></i>
                                 @endif
                             </span>
-                            <span class="learn-lesson-title">{{ $loop->iteration }}. {{ $displayTitle }}</span>
+                            <span class="learn-lesson-title">{{ $item->display_order }}. {{ $displayTitle }}</span>
                         </a>
                     @endforeach
                 @endforeach
